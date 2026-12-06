@@ -291,6 +291,13 @@ svg .ttl{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:700
 #v-ch3 .stage .nav{flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){.draw{animation:none;stroke-dashoffset:0}.c3drift{animation:none}}
 #v-ch3 .lab .art-box{align-self:start}
+/* ---------- Chapter 4 ---------- */
+.bubble{border:1px dashed var(--pressure);border-radius:14px;padding:22px;display:grid;gap:16px;background:linear-gradient(180deg,rgba(255,181,71,.06),rgba(255,181,71,0) 40%),var(--bg-2)}
+.bubble h2{font-size:clamp(24px,3vw,34px)}
+#v-ch4 .stage .yr{font-size:56px}
+#v-ch4 .stage .nav{flex-wrap:wrap}
+#v-ch4 .lab .art-box{align-self:start}
+#d4PqOpts button:disabled{opacity:.45;cursor:default}
 </style>
 </head>
 <body>
@@ -307,6 +314,7 @@ svg .ttl{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:700
       <a href="#ch1">Chapter 1</a>
       <a href="#ch2">Chapter 2</a>
       <a href="#ch3">Chapter 3</a>
+      <a href="#ch4">Chapter 4</a>
       <a href="#glossary">Glossary</a>
     </nav>
   </div>
@@ -380,7 +388,7 @@ svg .ttl{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:700
         <p class="muted mono" style="font-size:12px;margin:0">Track drawn after the Red Bull Ring, Austria: 10 turns, 4.318 km. Simplified, not to scale. Each turn is a chapter; green turns are chapters you've read.</p>
       </div>
       <section class="block">
-        <span class="eyebrow">Reading progress · 3 of 10</span>
+        <span class="eyebrow">Reading progress · 4 of 10</span>
         <h2>Chapters</h2>
         <div class="chgrid" id="chgrid"></div>
       </section>
@@ -1354,6 +1362,424 @@ svg .ttl{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:700
       </section>
     </div>
 
+    <!-- CHAPTER 4 -->
+    <!-- CHAPTER 4 -->
+    <div class="view" id="v-ch4" hidden>
+      <div class="hero">
+        <span class="eyebrow">Chapter 4</span>
+        <h1>Airdams, splitters and spoilers</h1>
+        <p class="lede">The first downforce devices weren't wings. They were simple blocks and plates bolted to the nose and tail of saloons, GT cars and stock cars to stop them going light at speed. This chapter uses CFD on a NASCAR-style car, plus wind tunnel data from a Porsche 997 GT car, to show how each one works.</p>
+        <div class="figure"><div id="d4Hero"></div><p class="caption">Illustration: a stock car with all four of this chapter's devices. Tap the labels further down the page to see each one in action.</p></div>
+      </div>
+
+      <nav class="secnav" id="secnav4" aria-label="Chapter 4 sections"></nav>
+
+      <!-- 1 history -->
+      <section class="block" id="d4-hist" data-title="Years of instability">
+        <span class="eyebrow">Part 1 · The first anti-lift devices</span>
+        <h2>Years of instability</h2>
+        <p>Michael May's 1956 wing was forgotten, so downforce had to be rediscovered, almost by accident. In the 1960s, closed-wheel production and GT cars got fast enough, and streamlined enough, to make real lift. They went unstable at speed, especially at Le Mans and on the US superspeedways. Open-wheel single-seaters suffered less, because their shape makes less lift. So the first anti-lift devices appeared on closed-wheel cars. Step through them.</p>
+        <div class="years" id="d4HistY" role="tablist" aria-label="Anti-lift devices"></div>
+        <div class="stage" id="d4HistS" aria-live="polite"></div>
+      </section>
+
+      <!-- 2 airdam flow -->
+      <section class="block" id="d4-dam" data-title="Airdams">
+        <span class="eyebrow">Part 2 · Front spoilers</span>
+        <h2>What an airdam does to the air</h2>
+        <p>Front spoilers range from a simple <b>chin spoiler</b>, a flat sheet bolted upright under the front panel, to beautifully shaped <b>airdams</b>. In its simplest form an airdam extends down from the lower front panel to <b>reduce the gap between car and ground</b>. McBeath tested this in 3D CFD on a full-size NASCAR model with a rough underside (exhaust pipes, chassis rails, cavities) and a rear spoiler, at 50 m/s (180 km/h), with airdams 50, 75 and 100 mm deep.</p>
+        <div class="seg" id="d4DamSeg">
+          <button class="chip" data-d="0" aria-pressed="false">No airdam</button>
+          <button class="chip" data-d="50" aria-pressed="false">50 mm</button>
+          <button class="chip" data-d="75" aria-pressed="false">75 mm</button>
+          <button class="chip" data-d="100" aria-pressed="true">100 mm</button>
+        </div>
+        <div class="figure"><div id="d4DamSide"></div><p class="caption">Side view, like the book's Figure 4-4. Streamlines are coloured by speed (blue slow, red fast); the red dot is the stagnation point. Heights are exaggerated so the airdam is visible.</p></div>
+        <div class="two">
+          <div class="figure"><div id="d4DamTop"></div><p class="caption">From above, 200 mm off the ground (Figure 4-3). Dashed lines pass under the car; solid ones go round it.</p></div>
+          <div class="card" id="d4DamCard" aria-live="polite"></div>
+        </div>
+        <h3>The trends from the CFD</h3>
+        <div class="figure"><div id="d4DamTrend"></div><p class="caption">The shape of the book's Figure 4-2. Front downforce values are the book's; the other lines show direction only.</p></div>
+          <div class="laws">
+            <article><span class="lawn c-s">↑</span><h3>Total downforce up</h3><p>Grows with airdam depth. The gain is all at the front; the rear actually loses a little.</p></article>
+            <article><span class="lawn c-g">↓</span><h3>Drag down</h3><p>Falls with depth on this rough-bottomed car. Other sources say it rises again if you go deeper still.</p></article>
+            <article><span class="lawn">⚖</span><h3>Better balance and L/D</h3><p>A more even front-to-rear balance, and a higher downforce-to-drag ratio.</p></article>
+          </div>
+      </section>
+
+      <!-- 3 pressure change plots -->
+      <section class="block" id="d4-dcp" data-title="Airdam pressure plots">
+        <span class="eyebrow">Part 3 · Where the forces change</span>
+        <h2>Pressure plots with and without the airdam</h2>
+        <p>These plots colour the car's surface by how static pressure changed when the 100 mm airdam was fitted, as in Figures 4-5 and 4-6. <b>ΔCp<sub>Z</sub></b> keeps only the up-down part, so it shows the effect on downforce. <b>ΔCp<sub>X</sub></b> keeps only the fore-aft part, so it shows the effect on drag.</p>
+        <div class="seg" id="d4DcpSeg">
+          <button class="chip" data-m="z" aria-pressed="true">ΔCp<sub>Z</sub>: lift and downforce</button>
+          <button class="chip" data-m="x" aria-pressed="false">ΔCp<sub>X</sub>: drag</button>
+        </div>
+        <div class="figure"><div id="d4DcpArt"></div><p class="caption" id="d4DcpCap"></p></div>
+        <div class="tblwrap"><table class="tbl wide" id="d4DcpTbl"></table></div>
+      </section>
+
+      <!-- 4 Bernoulli walk-through -->
+      <section class="block" id="d4-bern" data-title="Bernoulli explains">
+        <span class="eyebrow">Part 4 · Explaining every change</span>
+        <h2>Each change, explained with Bernoulli</h2>
+        <p>Bernoulli says static pressure plus dynamic pressure stays constant along a streamline, as long as there are no losses: <span class="mono">p + ½ρV² = constant</span>. So where air speeds up, its pressure drops, and where it slows, pressure rises. Step through the changes the airdam made and see which ones Bernoulli explains.</p>
+        <div class="years" id="d4BernY" role="tablist" aria-label="Changes explained"></div>
+        <div class="stage" id="d4BernS" aria-live="polite"></div>
+      </section>
+
+      <!-- 5 non-Bernoulli -->
+      <section class="block" id="d4-nonb" data-title="Non-Bernoulli downforce">
+        <span class="eyebrow">Part 5 · The puzzle behind the airdam</span>
+        <h2>"Non-Bernoulli" downforce, and how CFD explains it</h2>
+        <p>Behind the airdam the air is slow and recirculating, yet the static pressure there <b>drops</b>. Slow air should mean high pressure, so this seems to break Bernoulli. It's the same apparently "non-Bernoulli" effect as the slipstream at the end of Chapter 2. CFD sorts it out in two plots along the car's centreline.</p>
+        <div class="seg" id="d4NbSeg">
+          <button class="chip" data-m="st" aria-pressed="true">Static pressure, ΔCp (Fig. 4-7)</button>
+          <button class="chip" data-m="tot" aria-pressed="false">Total pressure, ΔCp<sub>T</sub> (Fig. 4-8)</button>
+        </div>
+        <div class="two">
+          <div class="figure"><div id="d4NbArt"></div><p class="caption" id="d4NbCap"></p></div>
+          <div class="card">
+            <h3>The reasoning</h3>
+            <div class="eq">p<sub>static</sub> = p<sub>total</sub> − ½ρV²</div>
+            <ol class="rank">
+              <li>Static pressure behind the airdam falls sharply. That's the front-end downforce.</li>
+              <li>The air there is slow, so its dynamic pressure ½ρV² is small too.</li>
+              <li>So the only way static pressure can be low is if <b>total pressure</b> has fallen: the flow has lost energy.</li>
+              <li>The ΔCp<sub>T</sub> plot confirms it. The losses caused the low pressure.</li>
+            </ol>
+            <p>Losses sound inefficient, but the flow under a rough car without an airdam was even less efficient, so overall it's a win. Bernoulli still holds once losses are counted.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 drag + rough underside -->
+      <section class="block" id="d4-drag" data-title="Why drag fell">
+        <span class="eyebrow">Part 6 · A qualified drag reduction</span>
+        <h2>Why drag fell, and when it won't</h2>
+        <p>Air passing under a rough underside, past pipes, rails and cavities, makes a lot of drag. An airdam cuts the mass of air flowing through that region, so less air hits the clutter. But on a car that already has a smooth underside, don't expect lower drag. The airdam's own drag may add more than it saves. The downforce gain should still be there, and that helps lap time.</p>
+        <div class="lab">
+          <div style="display:grid;gap:14px;align-content:start;min-width:0">
+            <div><label>Underside</label><div class="seg" id="d4RoughSeg"><button class="chip" data-r="1" aria-pressed="true">Rough (pipes, rails)</button><button class="chip" data-r="0" aria-pressed="false">Smooth floor</button></div></div>
+            <div><label for="d4RoughD">Airdam depth <span class="mono" id="d4RoughDO"></span></label><input type="range" id="d4RoughD" min="0" max="100" step="25" value="100"></div>
+            <div class="readout"><div><b id="d4RoughA">0</b><span>Airdam's own drag</span></div><div><b id="d4RoughB">0</b><span>Saved under car</span></div><div><b id="d4RoughC">0</b><span>Net drag change</span></div></div>
+            <p class="beyond-note"><b>Beyond the book</b>Illustrative numbers in newtons at 50 m/s, built to show the book's argument, not measured values.</p>
+          </div>
+          <div class="art-box" id="d4RoughArt"></div>
+        </div>
+      </section>
+
+      <!-- 7 worked example airdam -->
+      <section class="block" id="d4-exdam" data-title="Airdam example">
+        <span class="eyebrow">Part 7 · Worked example from the book</span>
+        <h2>How much downforce does an airdam make?</h2>
+        <p>CFD gave the change in front downforce coefficient, ΔC<sub>DfF</sub>, against the car with no airdam: <b>0.144</b> (50 mm), <b>0.204</b> (75 mm) and <b>0.240</b> (100 mm). Turn a coefficient into a force with</p>
+        <div class="eq big">F = ½ · ρ · V² · ΔC · A</div>
+        <div class="lab">
+          <div style="display:grid;gap:12px;align-content:start;min-width:0">
+            <div><label>Airdam</label><div class="seg" id="d4ExSeg"><button class="chip" data-c="0.144" aria-pressed="false">50 mm</button><button class="chip" data-c="0.204" aria-pressed="false">75 mm</button><button class="chip" data-c="0.240" aria-pressed="true">100 mm</button></div></div>
+            <div><label for="d4ExV">Speed <span class="mono" id="d4ExVO"></span></label><input type="range" id="d4ExV" min="10" max="100" value="50"></div>
+            <div><label for="d4ExA">Frontal area <span class="mono" id="d4ExAO"></span></label><input type="range" id="d4ExA" min="1.5" max="3" step="0.1" value="2.5"></div>
+            <div><label for="d4ExM">Car mass, 50/50 weight split <span class="mono" id="d4ExMO"></span></label><input type="range" id="d4ExM" min="600" max="1600" step="50" value="1000"></div>
+          </div>
+          <div style="display:grid;gap:12px;align-content:start;min-width:0">
+            <div class="readout"><div><b id="d4ExF">0</b><span>Extra front downforce, N</span></div><div><b id="d4ExL">0</b><span>In pounds</span></div><div><b id="d4ExP">0</b><span>Of front-axle weight</span></div></div>
+            <div class="formula" id="d4ExWork"></div>
+            <p style="margin:0;font-size:15px">At the book's settings (2.5 m², 50 m/s) that's 551 N with the 50 mm airdam and 919 N with the 100 mm one. Roughly 200 lb is 18% of the front-axle load of a 1,000 kg car, and front grip at that speed rises in proportion. Typical road cars make 160 to 180 lb of lift at 100 mph, so a deep airdam can cancel it and add some real downforce.</p>
+            <p class="muted" style="font-size:14px;margin:0">Force goes with speed squared: halve the speed and divide by four. At 75 mph instead of 112 mph, multiply by (75/112)² = 0.448.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8 cooling -->
+      <section class="block" id="d4-cool" data-title="Cooling">
+        <span class="eyebrow">Part 8 · Don't cook the car</span>
+        <h2>Airdams and cooling</h2>
+        <p>Before fitting an airdam, think about engine, brake and transmission cooling. Click a hotspot.</p>
+        <div class="wingx">
+          <div class="figure"><div id="d4CoolArt"></div><p class="caption">Air (blue) enters the grille, passes the radiator, and has to find its way out underneath.</p></div>
+          <div class="card" id="d4CoolCard" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- 9 splitters -->
+      <section class="block" id="d4-split" data-title="Splitters">
+        <span class="eyebrow">Part 9 · Tapping the high-pressure bubble</span>
+        <h2>Splitters</h2>
+        <p>An airdam already speeds up the air that squeezes through the smaller gap under it. A <b>splitter</b> exploits this further. At its simplest it's a <b>horizontal extension of the airdam's lower lip</b>, sticking forward (and usually back under the car too, if the rules allow). Crude as it looks, it's an extremely efficient device.</p>
+        <p>Ahead of a blunt nose there's a bubble of high static pressure where the air piles up. The splitter's top surface sits in that bubble, while the air rushing underneath is at very low pressure. <b>High pressure above, low pressure below: a big pressure difference, and so downforce.</b> Drag the length and watch the force.</p>
+        <div class="lab">
+          <div style="display:grid;gap:12px;align-content:start;min-width:0">
+            <div><label for="d4SpL">Splitter length <span class="mono" id="d4SpLO"></span></label><input type="range" id="d4SpL" min="0" max="250" step="10" value="100"></div>
+            <div class="readout"><div><b id="d4SpF">0</b><span>Splitter downforce, N</span></div><div><b id="d4SpBub">0</b><span>Inside the bubble</span></div><div><b id="d4SpM">0</b><span>Gain from last 10 mm</span></div></div>
+            <p style="margin:0">There's little point reaching beyond the edge of the bubble: the extra plate sits in ordinary pressure air. That's probably part of why total downforce peaked at 100 mm here. The best length will differ from car to car, and the rules have a say.</p>
+            <p class="beyond-note"><b>Beyond the book</b>Downforce here is the pressure difference integrated over the plate, for a 1.8 m-wide splitter at 50 m/s, using a simple pressure model of the bubble.</p>
+          </div>
+          <div class="art-box"><div id="d4SpArt"></div><div class="caption">Static pressure around the nose (sketch). Red: high, blue: low.</div></div>
+        </div>
+        <h3>Pressures with and without the splitter</h3>
+        <div class="seg" id="d4SpSeg">
+          <button class="chip" data-m="a" aria-pressed="false">Airdam only</button>
+          <button class="chip" data-m="b" aria-pressed="true">Airdam + 150 mm splitter</button>
+          <button class="chip" data-m="d" aria-pressed="false">Difference, ΔCp (Fig. 4-12)</button>
+        </div>
+        <div class="two">
+          <div class="figure"><div id="d4SpCp"></div><p class="caption" id="d4SpCpCap"></p></div>
+          <div class="figure"><div id="d4SpStream"></div><p class="caption">Streamlines at the nose. With the splitter, the stagnation point sits on the plate's top surface.</p></div>
+        </div>
+        <h3>What the length did (Figure 4-10)</h3>
+        <div class="two">
+          <div class="figure"><div id="d4SpTrend"></div><p class="caption">Shape of the book's result: total downforce up just over 10% by 100 mm, front peaking at 150 mm, drag almost unchanged. Values are illustrative.</p></div>
+          <div class="card">
+            <h3>The swings and roundabouts</h3>
+            <p>With the splitter fitted, pressure behind the airdam is <b>not as low</b> as before (paler blue). The pressure rise spreads under most of the front underside. It's still negative, but it cancels some of the splitter's downforce, and it may hurt cooling air trying to leave a front engine bay. Net result: the swings win.</p>
+            <p>A blunt nose like the NASCAR's has a bigger bubble to tap than a sleek, low nose, so splitters suit some cars better than others.</p>
+          </div>
+        </div>
+        <h3>Drag on each part, 100 mm airdam vs + 150 mm splitter</h3>
+        <div class="figure"><div id="d4SpDrag"></div><p class="caption">The book's CFD table. Body, wheels and airdam drag fell a little; the underfloor and its pipes took more drag from the higher pressure behind the airdam. Net: a very small increase.</p></div>
+        <div class="two">
+          <div class="card">
+            <h3>Pitch sensitivity</h3>
+            <p>A splitter lives close to the ground, so its downforce changes with ride height and pitch, for example when braking dives the nose or downforce squashes the suspension. That's <b>pitch sensitivity</b>, and it makes handling inconsistent and the driver nervous.</p>
+            <p>Stiffer springs help but hurt ride and mechanical grip in slow corners. A clever aerodynamicist looks for shapes that are less ride-height sensitive; the chassis engineers look for "platform control" with extra suspension elements that limit travel.</p>
+          </div>
+          <div class="lab" style="grid-template-columns:minmax(0,1fr)">
+            <div><label for="d4Pitch">Front ride height change <span class="mono" id="d4PitchO"></span></label><input type="range" id="d4Pitch" min="-30" max="30" value="0"></div>
+            <div class="art-box" id="d4PitchArt"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10 rearward extension -->
+      <section class="block" id="d4-ext" data-title="Rearward extension">
+        <span class="eyebrow">Part 10 · Panelling under the engine bay</span>
+        <h2>Extending the splitter rearwards</h2>
+        <p>If the splitter carries on back under the front compartment, the fast, low-pressure air under it should last longer. McBeath tested this in CFD on a simple saloon with an engine bay, a radiator fed by grille openings, and a rear axle cavity. Its 75 mm forward splitter was extended back by <b>485 mm</b> (about half the engine bay) and <b>1,200 mm</b> (all of it). Results are in counts: 1 count = 0.001 of a coefficient. This model made overall lift, so negative ΔC<sub>L</sub> means less lift.</p>
+        <div class="seg" id="d4ExtSeg">
+          <button class="chip" data-i="0" aria-pressed="false">75 mm forward only</button>
+          <button class="chip" data-i="1" aria-pressed="false">+ 485 mm back</button>
+          <button class="chip" data-i="2" aria-pressed="true">+ 1,200 mm back</button>
+          <button class="chip" data-i="3" aria-pressed="false">+ 1,200 mm and bonnet slot</button>
+        </div>
+        <div class="wingx">
+          <div class="figure"><div id="d4ExtArt"></div><p class="caption" id="d4ExtCap"></p></div>
+          <div class="card" id="d4ExtCard" aria-live="polite"></div>
+        </div>
+        <p>The lesson: the whole car changed, not just the splitter. Panelling the engine bay trapped the radiator air, so pressure inside the bay rose and lifted the body. A slotted opening in the bonnet above the radiator exit let that pressure out. It cost some drag (a first attempt, probably inefficient) but almost removed the extra body lift. The next step would be proper <b>radiator ducting</b>, if there's room, to steer the hot air out cleanly and keep cooling working.</p>
+        <div class="figure" style="max-width:680px"><div id="d4DuctArt"></div><p class="caption">Beyond the book: radiator ducting. Left: air dumped into the engine bay raises its pressure. Right: a duct exits the hot air through the bonnet, where pressure is low.</p></div>
+      </section>
+
+      <!-- 11 leading edge + strength -->
+      <section class="block" id="d4-edge" data-title="Leading edge and stiffness">
+        <span class="eyebrow">Part 11 · Details that matter</span>
+        <h2>Leading edge, strength and stiffness</h2>
+        <p>Look at Figure 4-4 again: air dives steeply round the airdam's front lip and separates just behind it, because the lip is too sharp. That wastes energy and velocity. A splitter makes most of its downforce from fast air underneath, so ease the air under it. Either give the leading edge a <b>radius</b> (which needs a reasonably thick splitter) or, with thin sheet, give it an <b>upturn</b>.</p>
+        <div class="seg" id="d4EdgeSeg">
+          <button class="chip" data-e="sharp" aria-pressed="true">Sharp edge</button>
+          <button class="chip" data-e="radius" aria-pressed="false">Radiused edge</button>
+          <button class="chip" data-e="up" aria-pressed="false">Upturned thin sheet</button>
+        </div>
+        <div class="figure" style="max-width:680px"><div id="d4EdgeArt"></div><p class="caption" id="d4EdgeCap"></p></div>
+        <h3>Can you stand on it?</h3>
+        <p>The pressure difference times the plate area is a big force. McBeath's rule of thumb: if you can stand on your splitter without it bending much, it's probably stiff and strong enough. Thin aluminium sheet won't do. Use good plywood, at least 13 mm (½ in) thick, bolted solidly to structure, or aluminium- or composite-skinned honeycomb.</p>
+        <div class="lab">
+          <div style="display:grid;gap:12px;align-content:start;min-width:0">
+            <div><label for="d4StV">Speed <span class="mono" id="d4StVO"></span></label><input type="range" id="d4StV" min="20" max="90" value="60"></div>
+            <div><label for="d4StA">Splitter area <span class="mono" id="d4StAO"></span></label><input type="range" id="d4StA" min="0.1" max="1" step="0.05" value="0.4"></div>
+            <div><label for="d4StC">Average pressure difference, ΔCp <span class="mono" id="d4StCO"></span></label><input type="range" id="d4StC" min="0.5" max="2.5" step="0.1" value="1.5"></div>
+          </div>
+          <div style="display:grid;gap:12px;align-content:start;min-width:0">
+            <div class="readout"><div><b id="d4StF">0</b><span>Load on splitter, N</span></div><div><b id="d4StKg">0</b><span>Like a mass of, kg</span></div><div><b id="d4StP">0</b><span>People standing on it</span></div></div>
+            <div class="formula" id="d4StW"></div>
+            <p class="beyond-note"><b>Beyond the book</b>A calculator to show the rule of thumb. Real splitter loads depend on shape, ride height and speed; making parts safe is your responsibility.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12 Porsche example -->
+      <section class="block" id="d4-porsche" data-title="Splitter example">
+        <span class="eyebrow">Part 12 · Worked example from the book: real wind tunnel data</span>
+        <h2>The Paragon Porsche 997 in the MIRA tunnel</h2>
+        <p>Built to GT2 rules for the American Le Mans Series, the Porsche moved to UK GT racing where it could add a splitter. Its underside was already smooth and panelled, so this shows what a splitter alone can do. Frontal area about 2.1 m². MIRA's full-scale tunnel has a fixed floor and non-rotating wheels, so results near the ground need care, but trends carry over to the track.</p>
+        <div class="lab">
+          <div style="display:grid;gap:12px;align-content:start;min-width:0">
+            <div><label>Splitter</label><div class="seg" id="d4PoSeg"><button class="chip" data-i="0" aria-pressed="false">None</button><button class="chip" data-i="1" aria-pressed="false">35 mm</button><button class="chip" data-i="2" aria-pressed="false">55 mm</button><button class="chip" data-i="3" aria-pressed="true">75 mm</button></div></div>
+            <div><label for="d4PoV">Speed for the forces <span class="mono" id="d4PoVO"></span></label><input type="range" id="d4PoV" min="20" max="80" value="50"></div>
+            <div class="tblwrap"><table class="tbl" id="d4PoTbl"></table></div>
+          </div>
+          <div style="display:grid;gap:12px;align-content:start;min-width:0">
+            <div class="art-box" id="d4PoArt"></div>
+            <div class="readout"><div><b id="d4PoFr">0</b><span>Front downforce, N</span></div><div><b id="d4PoRr">0</b><span>Rear downforce, N</span></div><div><b id="d4PoBal">0</b><span>On the front</span></div></div>
+          </div>
+        </div>
+        <p>The baseline made decent downforce, but only 21% of it at the front, on a car with about 40% of its weight there. No surprise it understeered at speed. Each splitter step added front downforce and, probably through leverage, took some off the rear, with negligible drag. The 75 mm splitter moved the balance to about 40% front, matching the weight split. That's a reasonable balance at one ride height, but ride height near the ground is a sensitive parameter.</p>
+        <p class="muted" style="font-size:14px;margin:0">Reading the table: −C<sub>L</sub>·A means downforce (same as C<sub>Df</sub>·A earlier). A change of "−120" counts next to C<sub>L</sub>·A is a gain of 0.120 in downforce.</p>
+      </section>
+
+      <!-- 13 measuring forces bubble -->
+      <section class="block" id="d4-measure" data-title="Measuring forces">
+        <div class="bubble">
+          <span class="eyebrow">Interview corner · Kept separate on purpose</span>
+          <h2>How do we get forces and coefficients?</h2>
+          <p>A classic interview question: <i>"How does a wind tunnel measure aerodynamic forces, and how do you turn them into coefficients? How does CFD do the same?"</i> Here are both, step by step.</p>
+          <div class="seg" id="d4MsSeg">
+            <button class="chip" data-m="wt" aria-pressed="true">Wind tunnel</button>
+            <button class="chip" data-m="cfd" aria-pressed="false">CFD</button>
+          </div>
+          <div class="years" id="d4MsY" role="tablist" aria-label="Measurement steps"></div>
+          <div class="stage" id="d4MsS" aria-live="polite"></div>
+          <h3>Try it: from load cells to coefficients</h3>
+          <p class="muted" style="margin:0">A car sits on four pads. Wheel loads are read with the wind off, then at speed. Change the at-speed readings.</p>
+          <div class="lab">
+            <div style="display:grid;gap:10px;align-content:start;min-width:0">
+              <div><label for="d4LcV">Tunnel speed <span class="mono" id="d4LcVO"></span></label><input type="range" id="d4LcV" min="20" max="60" value="40"></div>
+              <div><label for="d4LcF">Front axle at speed <span class="mono" id="d4LcFO"></span></label><input type="range" id="d4LcF" min="3500" max="6500" step="20" value="4520"></div>
+              <div><label for="d4LcR">Rear axle at speed <span class="mono" id="d4LcRO"></span></label><input type="range" id="d4LcR" min="5000" max="9000" step="20" value="7290"></div>
+              <div><label for="d4LcD">Drag (horizontal load cells) <span class="mono" id="d4LcDO"></span></label><input type="range" id="d4LcD" min="200" max="1400" step="10" value="900"></div>
+              <p class="muted" style="font-size:13.5px;margin:0">Wind off: front 4,120 N, rear 6,180 N (a 1,050 kg car, 40/60). Frontal area 2.1 m², ρ = 1.225 kg/m³.</p>
+            </div>
+            <div style="display:grid;gap:10px;align-content:start;min-width:0">
+              <div class="formula" id="d4LcWork"></div>
+              <div class="readout four" id="d4LcOut"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 14 front diffusers -->
+      <section class="block" id="d4-fdiff" data-title="Front diffusers">
+        <span class="eyebrow">Part 14 · Letting the air expand</span>
+        <h2>Front diffusers</h2>
+        <p>Instead of running the splitter flat back under the car, angle its rear part upwards to form a <b>diffuser</b>, like the widening section after a Venturi throat in Chapter 2. Cars have used one wide diffuser, a pair in line with the gaps between wheels and chassis, or even four small ones. McBeath fitted one wide diffuser behind the 150 mm splitter and 100 mm airdam on the NASCAR model.</p>
+        <div class="seg" id="d4FdSeg">
+          <button class="chip" data-m="0" aria-pressed="false">Without diffuser</button>
+          <button class="chip" data-m="1" aria-pressed="true">With diffuser</button>
+        </div>
+        <div class="two">
+          <div class="figure"><div id="d4FdStream"></div><p class="caption">Velocity-coloured streamlines (Figure 4-18).</p></div>
+          <div class="figure"><div id="d4FdCp"></div><p class="caption">Static pressure under the splitter and diffuser (Figure 4-17), sketched.</p></div>
+        </div>
+        <div class="readout" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+          <div><b class="c-s">+3.9%</b><span>Overall downforce</span></div>
+          <div><b class="c-p">+1.4%</b><span>Drag</span></div>
+          <div><b>+10%</b><span>Speed under splitter</span></div>
+          <div><b class="c-l">Rear</b><span>Lost a little downforce</span></div>
+        </div>
+        <div class="years" id="d4FdY" role="tablist" aria-label="Front diffuser effects"></div>
+        <div class="stage" id="d4FdS" aria-live="polite"></div>
+        <p>Could a long, flat throat beat a diffuser, by keeping the air fast for longer? Maybe, but the mass flow increase that lowered the pressure came from letting the air expand. A long throat would probably still need a diffuser behind it. The chapter on underbodies comes back to this.</p>
+      </section>
+
+      <!-- 15 open wheelers -->
+      <section class="block" id="d4-open" data-title="Flat underside and raised nose">
+        <span class="eyebrow">Part 15 · Not just closed wheelers</span>
+        <h2>Splitters on single-seaters</h2>
+        <p>In the late 1970s, single-seaters such as the March 782/783/793, Chevron B38/B40 and F2 and F3 cars ran "full-width nose cones", often with an adjustable splitter. They balanced the rear wing fine, so a nose with a splitter can make about as much downforce as a rear wing. Formula 750 racers argue a full-width nose also has lower drag, because it steers air round the front tyres.</p>
+        <p>Today's F1 and F3 cars hide a splitter in the middle. The rules demand a <b>flat underside between the rearmost tangent of the front wheels and the front of the rear wheels</b>. With a <b>raised nose</b>, that flat floor juts out below and ahead of the nose underside, just as a splitter juts ahead of an airdam. Low pressure forms under it as air accelerates into the underbody, high pressure forms on top, and if the chassis is high enough that pressure on its underside doesn't cancel this, there's extra downforce.</p>
+        <div class="seg" id="d4OwSeg">
+          <button class="chip" data-v="side" aria-pressed="true">Side view: raised nose</button>
+          <button class="chip" data-v="top" aria-pressed="false">From above: floor extensions</button>
+          <button class="chip" data-v="old" aria-pressed="false">1970s full-width nose</button>
+        </div>
+        <div class="figure"><div id="d4OwArt"></div><p class="caption" id="d4OwCap"></p></div>
+        <p>All these panels must be rigid enough not to bend under load, and must pass the force into the chassis and on to the tyres.</p>
+      </section>
+
+      <!-- 16 rear spoilers -->
+      <section class="block" id="d4-spoil" data-title="Rear spoilers">
+        <span class="eyebrow">Part 16 · Balancing the rear</span>
+        <h2>Rear spoilers</h2>
+        <p>Add front downforce and you'll almost certainly need something at the rear to keep the car balanced. A rear spoiler is the simple answer. They range from the flat inclined plate of NASCAR or the European Late Model Series to shapes carefully blended into the tail.</p>
+        <div class="two">
+          <div class="figure"><div id="d4DefArt"></div><p class="caption">McBeath's definition.</p></div>
+          <div class="card">
+            <h3>Spoiler or wing?</h3>
+            <p>A <b>spoiler</b> is continuous with the car's upper surface, with <b>no gap</b> between it and the bodywork.</p>
+            <p>If air can pass through a <b>gap</b> between the device and the body, it's a <b>wing</b>, however crude. Wings get their own chapter.</p>
+            <div class="seg" id="d4DefSeg"><button class="chip" data-g="0" aria-pressed="true">No gap</button><button class="chip" data-g="1" aria-pressed="false">With gap</button></div>
+          </div>
+        </div>
+        <h3>Length and angle (Figure 4-22)</h3>
+        <p>CFD on the NASCAR model with thin flat-plate spoilers of length H and angle θ.</p>
+        <div class="lab">
+          <div style="display:grid;gap:12px;align-content:start;min-width:0">
+            <div><label for="d4SpoH">Length H <span class="mono" id="d4SpoHO"></span></label><input type="range" id="d4SpoH" min="0" max="100" step="10" value="60"></div>
+            <div><label for="d4SpoA">Angle θ <span class="mono" id="d4SpoAO"></span></label><input type="range" id="d4SpoA" min="20" max="60" step="5" value="20"></div>
+            <div class="readout"><div><b id="d4SpoDf">0</b><span>Δ downforce, N</span></div><div><b id="d4SpoD">0</b><span>Δ drag, N</span></div><div><b id="d4SpoE">0</b><span>Δ downforce ÷ Δ drag</span></div></div>
+            <p class="beyond-note"><b>Beyond the book</b>Fitted to the book's anchor points (longest spoiler: 1,470 N downforce and 123 N drag at 20°, 2,481 N and 583 N at 60°; a 60 mm spoiler at 20° reduces drag) and its trends. In-between values are illustrative.</p>
+          </div>
+          <div class="art-box"><div id="d4SpoArt"></div><div class="caption" id="d4SpoCap"></div></div>
+        </div>
+        <ul class="tight">
+          <li>Adding a spoiler increased downforce, felt at the rear; front downforce fell slightly.</li>
+          <li>Downforce grew more or less linearly with length or angle, tailing off at the longest, steepest settings.</li>
+          <li>Steeper and longer generally meant more drag.</li>
+          <li>For any length, more angle improved efficiency, though the gains tailed off.</li>
+          <li>A shallow 20° spoiler up to 60 mm long can cut drag while killing rear lift.</li>
+        </ul>
+        <h3>How the spoiler changes the pressure: deck, behind, beneath</h3>
+        <div class="seg" id="d4SpPSeg">
+          <button class="chip" data-m="d" aria-pressed="true">ΔCp along the centreline (Fig. 4-23)</button>
+          <button class="chip" data-m="t" aria-pressed="false">Total pressure in the wake (Fig. 4-24)</button>
+          <button class="chip" data-m="v" aria-pressed="false">Velocity vectors (Figs. 4-26, 4-27)</button>
+        </div>
+        <div class="seg" id="d4SpPCase">
+          <button class="chip" data-c="0" aria-pressed="false">No spoiler</button>
+          <button class="chip" data-c="1" aria-pressed="true">Long, steep spoiler</button>
+        </div>
+        <div class="figure"><div id="d4SpPArt"></div><p class="caption" id="d4SpPCap"></p></div>
+        <div class="three">
+          <article><span class="lawn c-l">1</span><h3>On the rear deck</h3><p>The spoiler slows the air over the deck, so static pressure rises, a long way forward: downforce. It also turns the air upwards, a momentum change that pushes the car down. The rearward part of that pressure adds drag.</p></article>
+          <article><span class="lawn c-s">2</span><h3>Behind the car</h3><p>The wake gets bigger, with more lost total pressure. Those losses lower the static pressure behind the car, more than any slowing of the air raises it. Low pressure behind sucks the car back: more drag.</p></article>
+          <article><span class="lawn c-g">3</span><h3>Beneath the car</h3><p>Air happily flows towards the low pressure behind the car, so more mass flow goes underneath. Faster air, lower static pressure, in classic Bernoulli style: more downforce. But it also hits the pipes and rails harder: more drag.</p></article>
+        </div>
+        <h3>Example from the book</h3>
+        <p>Same reference as the airdam: 2.5 m², 50 m/s. The longest spoiler made <b>1,470 N</b> (330 lb) of downforce at 20° up to <b>2,481 N</b> (556 lb) at 60°, against a no-spoiler baseline that made lift. Drag rose by only <b>123 N</b> (27 lb) at 20° up to <b>583 N</b> (130 lb) at 60°. For a 1,000 kg car that's a lot of grip working for you rather than against you.</p>
+        <div class="formula" id="d4SpoEx" style="white-space:normal;line-height:1.8"></div>
+        <h3>When a spoiler cuts drag: separating sooner</h3>
+        <p>1960s racers found they could raise a spoiler without losing top speed, and sometimes top speed went up. Past a certain height top speed fell, but lap times fell too. The CFD shows why the short, shallow spoiler cuts drag.</p>
+        <div class="seg" id="d4ShSeg">
+          <button class="chip" data-c="0" aria-pressed="true">No spoiler</button>
+          <button class="chip" data-c="1" aria-pressed="false">Short, shallow spoiler</button>
+        </div>
+        <div class="two">
+          <div class="figure"><div id="d4ShSide"></div><p class="caption" id="d4ShSideCap"></p></div>
+          <div class="figure"><div id="d4ShRear"></div><p class="caption" id="d4ShRearCap"></p></div>
+        </div>
+        <p>Without a spoiler, air accelerates hard round the radius of the rear deck lip before separating a little way down the rear panel. That fast air means low pressure, which makes <b>lift</b> on the horizontal part of the radius and <b>drag</b> on the rear-facing part. The small spoiler makes the air <b>separate sooner</b>, at its edge, so the acceleration round the lip disappears and pressure on the rear panel rises: less drag. It also forms a <b>pair of vortices</b> at the sides, which make small circles of low pressure. Here they don't outweigh the gain.</p>
+        <p class="muted" style="margin:0">Don't over-generalise. A spoiler at the bottom of a hatchback's tailgate sits wholly in the wake and does nothing.</p>
+      </section>
+
+      <!-- 17 picture quiz -->
+      <section class="block" id="d4-pquiz" data-title="Picture quiz">
+        <span class="eyebrow">Check yourself · Picture quiz</span>
+        <h2>Name that device</h2>
+        <p>Tap a numbered marker, then pick what it points to.</p>
+        <div class="seg" id="d4PqSeg">
+          <button class="chip" data-c="0" aria-pressed="true">GT car</button>
+          <button class="chip" data-c="1" aria-pressed="false">Single-seater</button>
+        </div>
+        <div class="wingx">
+          <div class="figure"><div id="d4PqArt"></div><p class="caption" id="d4PqCap">Pick a marker.</p></div>
+          <div class="card">
+            <div class="opts" id="d4PqOpts"></div>
+            <p class="why" id="d4PqWhy"></p>
+            <div class="score" id="d4PqScore"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block">
+        <span class="eyebrow">Check yourself</span>
+        <h2>Ten-question pit stop</h2>
+        <div class="quiz" id="quiz4"></div>
+        <div class="score" id="score4"></div>
+      </section>
+    </div>
+
     <!-- GLOSSARY -->
     <div class="view" id="v-glossary" hidden>
       <div class="hero">
@@ -1464,7 +1890,7 @@ const CH=[
   ["1","Historical background","How wings, spoilers and ground effect took over racing, and how the rules fought back.",true],
   ["2","Out of thin air","The theory: Newton, Bernoulli, air properties, boundary layers and how forces arise.",true],
   ["3","Computational Fluid Dynamics","How CFD simulates airflow and why it shows things a wind tunnel can't.",true],
-  ["4","Airdams, splitters and spoilers","Front-end devices and rear spoilers on closed-wheel cars."],
+  ["4","Airdams, splitters and spoilers","Front-end devices and rear spoilers on closed-wheel cars.",true],
   ["5","Wings","Aerofoil profiles, angle of attack, multi-element wings and end plates."],
   ["6","Underbody aerodynamics","Flat floors, diffusers and the ground effect under the car."],
   ["7","Miscellaneous devices","Wheels, dive planes, vortex generators, cooling and other devices that add downforce or cut drag."],
@@ -1784,6 +2210,23 @@ const GL=[
  ["Transient","CFD that steps through time to capture unsteady fluctuations in the flow.","Ch 3"],
  ["OpenFOAM","Free, open source CFD software released in 2004/5 and used up to F1 level.","Ch 3"],
  ["Cluster","Many computers linked to work on one CFD job, each solving a region of space and sharing results.","Ch 3"],
+ ["Chin spoiler","The simplest front spoiler: a flat sheet bolted upright, or nearly so, under the front panel.","Ch 4"],
+ ["Ridge spoiler","An early rear anti-lift device: a lip or ridge across the tail.","Ch 4"],
+ ["Front diffuser","The rear part of a splitter angled upwards so the air under it can expand, drawing more air through.","Ch 4"],
+ ["High-pressure bubble","The zone of raised static pressure ahead of a blunt nose, which a splitter's top surface taps.","Ch 4"],
+ ["Recirculation","Slow air turning back on itself in a pocket, such as behind an airdam.","Ch 4"],
+ ["Mass flow","The mass of air passing a region each second. Less under a car means less drag from underside clutter.","Ch 4"],
+ ["Counts","Coefficient changes in thousandths: 1 count = 0.001, so 0.400 to 0.390 is 10 counts.","Ch 4"],
+ ["C_Df (downforce coefficient)","A coefficient of downforce, used to avoid negative lift coefficients. Same as −C_L.","Ch 4"],
+ ["ΔCp_Z and ΔCp_X","Pressure-change plots showing only the vertical (lift/downforce) or fore-aft (drag) part of the change.","Ch 4"],
+ ["Pitch sensitivity","How much downforce changes when ride height or pitch changes, as with a splitter near the ground.","Ch 4"],
+ ["Platform control","Ways to limit ride-height and pitch changes, such as extra suspension elements, so aero devices work consistently.","Ch 4"],
+ ["Aerodynamic balance","The share of total downforce on the front axle. Ideally similar to the share of weight on the front.","Ch 4"],
+ ["Load cell","A force sensor. In a wind tunnel they sit under pads at each tyre contact patch.","Ch 4"],
+ ["Raised nose","A single-seater nose whose underside sits well above the floor, letting the flat floor act as a splitter.","Ch 4"],
+ ["Full-width nose","A late-1970s single-seater nose spanning the front wheels, usually with a splitter.","Ch 4"],
+ ["Radiator ducting","A duct guiding hot air from the radiator out of the car, for example through the bonnet.","Ch 4"],
+ ["Non-Bernoulli downforce","Low pressure in slow air, explained by energy losses (lower total pressure) rather than speed.","Ch 4"],
  ["Wing car","A car whose whole centre section works as an inverted wing, like the Lotus 79.","Ch 1"]
 ];
 GL.sort((a,b)=>a[0].localeCompare(b[0]));
@@ -2826,10 +3269,539 @@ QZ3.forEach((z,qi)=>{const d=document.createElement("div");d.className="q";
 if(location.hash==="#ch3")initCh3();
 window.addEventListener("hashchange",()=>{if(location.hash==="#ch3")initCh3()});
 
+/* ---------- Chapter 4 (built on first visit) ---------- */
+let ch4Done=false;
+function initCh4(){if(ch4Done)return;ch4Done=true;
+const K={s:"#4cc3ff",p:"#ffb547",l:"#ff5d6c",f:"#e7ebf2",g:"#5fe0a1",m:"#8d97aa",line:"#2a3343",body:"#1f2a3b",edge:"#7f8ea8"};
+let UID=0;
+const $=id=>document.getElementById(id);
+const PI=Math.PI,R=Math.round;
+function mk(vb,inner,label){const u="d"+(++UID);
+  const defs=Object.entries(K).filter(([k])=>k.length===1).map(([k,c])=>`<marker id="${u}-${k}" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join("");
+  return `<svg viewBox="${vb}" role="img" aria-label="${label||"Diagram"}"><defs>${defs}</defs>${inner.replace(/AH-/g,u+"-")}</svg>`}
+const vec=(x1,y1,x2,y2,c,w)=>`<line x1="${x1.toFixed?x1.toFixed(1):x1}" y1="${y1.toFixed?y1.toFixed(1):y1}" x2="${x2.toFixed?x2.toFixed(1):x2}" y2="${y2.toFixed?y2.toFixed(1):y2}" stroke="${K[c]}" stroke-width="${w||3}" marker-end="url(#AH-${c})"/>`;
+const txt=(x,y,t,cls,anchor)=>`<text x="${x}" y="${y}" class="lbl ${cls||""}" text-anchor="${anchor||"start"}">${t}</text>`;
+const ttl=(x,y,t,anchor)=>`<text x="${x}" y="${y}" class="ttl" text-anchor="${anchor||"start"}">${t}</text>`;
+function smooth(P){let d=`M${P[0][0].toFixed(1)} ${P[0][1].toFixed(1)}`;for(let i=0;i<P.length-1;i++){const p0=P[Math.max(0,i-1)],p1=P[i],p2=P[i+1],p3=P[Math.min(P.length-1,i+2)];d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}return d}
+const nest=(svg,x,y,w,h)=>svg.replace("<svg ",`<svg x="${x}" y="${y}" width="${w}" height="${h}" `);
+const poly=(P,a)=>`<path d="M${P.map(q=>q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" L")}Z" ${a||""}/>`;
+const line=(P,a)=>`<path d="M${P.map(q=>q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" L")}" fill="none" ${a||""}/>`;
+function foil(x0,y0,c,alpha,n){n=n||40;const a=-alpha*PI/180,m=.06,p=.4,U=[],L=[];
+  for(let i=0;i<=n;i++){const x=(1-Math.cos(PI*i/n))/2;
+    const yt=.6*(.2969*Math.sqrt(x)-.126*x-.3516*x*x+.2843*x**3-.1015*x**4);
+    const yc=x<p?m/(p*p)*(2*p*x-x*x):m/((1-p)**2)*((1-2*p)+2*p*x-x*x);
+    const r=(X,Y)=>[x0+(X*Math.cos(a)-Y*Math.sin(a))*c,y0+(X*Math.sin(a)+Y*Math.cos(a))*c];
+    U.push(r(x,yc-yt));L.push(r(x,yc+yt))}
+  const loop=U.concat(L.slice(1,-1).reverse());
+  return {U,L,loop,path:"M"+loop.map(q=>q.map(v=>v.toFixed(1)).join(" ")).join(" L")+"Z"}}
+const foilFill=(f,stroke)=>`<path d="${f.path}" fill="#2d3c54" stroke="${stroke||K.s}" stroke-width="1.6"/>`;
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function inPoly(p,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+function segD(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy;let t=l?((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l:0;t=Math.max(0,Math.min(1,t));return [Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy),t]}
+function polyD(p,P){let best=1e9,bi=0,bt=0;for(let i=0;i<P.length;i++){const [d,t]=segD(p,P[i],P[(i+1)%P.length]);if(d<best){best=d;bi=i;bt=t}}return {d:best,i:bi,t:bt}}
+function delaunay(pts){const n=pts.length,P=pts.concat([[-5e3,-5e3],[5e3,-5e3],[0,5e3]]);
+  const cc=t=>{const a=P[t[0]],b=P[t[1]],c=P[t[2]];const d=2*(a[0]*(b[1]-c[1])+b[0]*(c[1]-a[1])+c[0]*(a[1]-b[1]));const A=a[0]*a[0]+a[1]*a[1],B=b[0]*b[0]+b[1]*b[1],C2=c[0]*c[0]+c[1]*c[1];const ux=(A*(b[1]-c[1])+B*(c[1]-a[1])+C2*(a[1]-b[1]))/d,uy=(A*(c[0]-b[0])+B*(a[0]-c[0])+C2*(b[0]-a[0]))/d;return [ux,uy,(a[0]-ux)**2+(a[1]-uy)**2]};
+  let T=[[n,n+1,n+2]],C=[cc(T[0])];
+  for(let i=0;i<n;i++){const p=P[i],keep=[],kc=[],edges=new Map();
+    T.forEach((t,k)=>{const c=C[k];if((p[0]-c[0])**2+(p[1]-c[1])**2<c[2]){[[t[0],t[1]],[t[1],t[2]],[t[2],t[0]]].forEach(e=>{const key=Math.min(e[0],e[1])+","+Math.max(e[0],e[1]);edges.set(key,edges.has(key)?null:e)})}else{keep.push(t);kc.push(c)}});
+    T=keep;C=kc;edges.forEach(e=>{if(e){const t=[e[0],e[1],i];T.push(t);C.push(cc(t))}})}
+  return T.filter(t=>t[0]<n&&t[1]<n&&t[2]<n)}
+function jet(t){t=Math.max(0,Math.min(1,t));const S=[[0,[30,60,200]],[.3,[40,170,255]],[.5,[60,220,150]],[.7,[240,225,70]],[.85,[255,150,50]],[1,[230,50,60]]];
+  for(let i=0;i<S.length-1;i++){if(t<=S[i+1][0]){const u=(t-S[i][0])/(S[i+1][0]-S[i][0]),a=S[i][1],b=S[i+1][1];return `rgb(${R(a[0]+(b[0]-a[0])*u)},${R(a[1]+(b[1]-a[1])*u)},${R(a[2]+(b[2]-a[2])*u)})`}}return "rgb(230,50,60)"}
+function seg(id,cb){const g=$(id);g.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));cb(b)});}
+const fmt=(v,d)=>v.toLocaleString("en-GB",{minimumFractionDigits:d||0,maximumFractionDigits:d||0});
+
+/* generic step-through, same look as the Chapter 1 timeline */
+function stepper(yId,sId,list){const Y=$(yId),S=$(sId);let L=list,cur=0;
+  function show(i){cur=i;const e=L[i];
+    Y.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",String(+b.dataset.i===i)));
+    const sel=Y.querySelector(`[data-i="${i}"]`);if(sel&&Y.scrollWidth>Y.clientWidth)Y.scrollTo({left:sel.offsetLeft-Y.clientWidth/2+sel.clientWidth/2,behavior:"smooth"});
+    S.innerHTML=`<div class="art">${typeof e.art==="function"?e.art():e.art}${e.cap?`<div class="caption">${e.cap}</div>`:""}</div>
+     <div style="display:grid;gap:12px;align-content:start;min-width:0">
+       <div><div class="yr">${e.n}</div>${e.tag?`<div class="tag"><span class="pill">${e.tag}</span></div>`:""}</div>
+       <h3>${e.t}</h3>${e.x.split("\n").map(p=>`<p style="margin:0">${p}</p>`).join("")}${e.k?`<div class="take">${e.k}</div>`:""}
+       <div class="nav"><button class="btn" data-d="-1">← Back</button><button class="btn" data-d="1">Next →</button><span class="mono muted" style="align-self:center;font-size:12px">${i+1} / ${L.length}</span></div>
+     </div>`;
+    const [pb,nb]=S.querySelectorAll(".nav .btn");pb.disabled=i<=0;nb.disabled=i>=L.length-1;
+    pb.onclick=()=>{if(i>0)show(i-1)};nb.onclick=()=>{if(i<L.length-1)show(i+1)}}
+  function set(l){L=l;Y.innerHTML=L.map((e,i)=>`<button role="tab" data-i="${i}" aria-selected="false">${e.y}</button>`).join("");show(0)}
+  Y.addEventListener("click",ev=>{const b=ev.target.closest("button");if(b)show(+b.dataset.i)});
+  set(list);return {set,show}}
+
+/* section nav */
+const nav=$("secnav4");
+document.querySelectorAll("#v-ch4 section[data-title]").forEach(s=>{const b=document.createElement("button");b.textContent=s.dataset.title;b.onclick=()=>s.scrollIntoView({behavior:"smooth",block:"start"});nav.appendChild(b)});
+const sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+const lerp=(a,b,t)=>a+(b-a)*t;
+function hot(id,draw){$(id).querySelectorAll(".hot").forEach(g=>{const go=()=>draw(+g.dataset.i);g.addEventListener("click",go);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})})}
+const hotDot=(x,y,i,on,lab)=>`<g class="hot${on?" on":""}" tabindex="0" role="button" data-i="${i}" aria-label="${lab||("Marker "+(i+1))}"><circle class="ring" cx="${x}" cy="${y}" r="12"/><text x="${x}" y="${y+5}" text-anchor="middle">${i+1}</text></g>`;
+/* diverging colour: negative blue (downforce / less drag), positive red */
+function dv(v,m){v=Math.max(-1,Math.min(1,v/(m||1)));const b=[46,56,74],c=v<0?[40,130,255]:[255,80,70],t=Math.abs(v)**.8;return `rgb(${R(b[0]+(c[0]-b[0])*t)},${R(b[1]+(c[1]-b[1])*t)},${R(b[2]+(c[2]-b[2])*t)})`}
+
+/* ===== the generic stock car used all chapter ===== */
+const GY=214,LIP=190;
+const TOP=[[54,162],[60,148],[80,140],[150,132],[214,126],[290,86],[330,80],[392,80],[470,112],[520,118],[540,120]];
+function topY(x){x=Math.max(54,Math.min(540,x));for(let i=0;i<TOP.length-1;i++){const a=TOP[i],b=TOP[i+1];if(x<=b[0])return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}return 120}
+const BODY=[[62,LIP],[56,180],[54,166]].concat(TOP).concat([[544,140],[546,186],[546,188],[62,188]]);
+const WH=[[138,190],[452,190]];
+function stock(o){o=Object.assign({dam:0,spl:0,ext:0,diff:false,spo:null,gap:false,slot:false,clutter:true,glow:false,wheels:true,body:"url(#d4g)",num:true},o||{});
+  const dp=o.dam*.14,ly=LIP+dp;let s=`<defs><linearGradient id="d4g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34465f"/><stop offset="1" stop-color="#1c2635"/></linearGradient></defs>`;
+  s+=poly(BODY,`fill="${o.body}" stroke="#7f8ea8" stroke-width="1.4"`);
+  s+=poly([[222,124],[290,90],[330,85],[332,118]],`fill="#0d1420" stroke="#4b5870"`)+poly([[340,85],[390,85],[455,112],[340,118]],`fill="#0d1420" stroke="#4b5870"`);
+  if(o.num)s+=`<circle cx="400" cy="150" r="17" fill="#e7ebf2" fill-opacity=".85"/><text x="400" y="157" text-anchor="middle" font-family="Saira Condensed" font-weight="800" font-size="20" fill="#0b0e13">4</text>`;
+  s+=`<path d="M60 160 H80" stroke="#0d1420" stroke-width="5"/><path d="M60 170 H76" stroke="#0d1420" stroke-width="3"/>`;
+  if(o.slot)for(let k=0;k<4;k++)s+=`<path d="M${108+k*8} ${(topY(108+k*8)+1).toFixed(1)} l6 -1" stroke="#0b0e13" stroke-width="2.5"/>`;
+  if(o.clutter)for(let k=0;k<7;k++)s+=`<rect x="${176+k*36}" y="188" width="${16+(k%3)*6}" height="${4+(k%2)*2}" rx="2" fill="#4b5870"/>`;
+  if(dp>0)s+=`<path d="M56 ${LIP-4} L66 ${LIP-4} L66 ${ly.toFixed(1)} L54 ${ly.toFixed(1)} Z" fill="#7d8aa0" stroke="#aeb8c9"/>`;
+  if(o.spl>0||o.ext>0){const x0=56-o.spl*.2,x1=66+o.ext;s+=`<rect x="${x0.toFixed(1)}" y="${ly.toFixed(1)}" width="${(x1-x0).toFixed(1)}" height="3" fill="${K.p}"/>`}
+  if(o.diff)s+=`<path d="M66 ${(ly+1.5).toFixed(1)} L112 ${(LIP-3).toFixed(1)}" stroke="${K.g}" stroke-width="3"/>`;
+  if(o.spo&&o.spo.H>0){const L=o.spo.H*.3,a=o.spo.a*PI/180;
+    if(o.gap){s+=`<path d="M522 117 L522 100 M534 119 L534 100" stroke="#aeb8c9" stroke-width="2"/><path d="M514 98 L${(540+L*Math.cos(a)).toFixed(1)} ${(98-L*Math.sin(a)*.6).toFixed(1)}" stroke="${K.p}" stroke-width="4" stroke-linecap="round"/>`}
+    else s+=`<path d="M540 120 L${(540+L*Math.cos(a)).toFixed(1)} ${(120-L*Math.sin(a)).toFixed(1)}" stroke="${K.p}" stroke-width="4" stroke-linecap="round"/>`}
+  if(o.wheels)WH.forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="24" fill="#0a0c10" stroke="#3a4558" stroke-width="2"/><circle cx="${x}" cy="${y}" r="11" fill="#1b2230" stroke="#4b5870"/>`);
+  return s}
+const ground=(c)=>`<line x1="0" y1="${GY}" x2="600" y2="${GY}" stroke="${c||K.line}" stroke-width="2"/>`;
+const wrap=(inner,label,vb)=>mk(vb||"0 0 600 240",inner,label);
+
+/* ===== side streamlines ===== */
+function flowSide(o){o=Object.assign({dam:0,spl:0,diff:false,anim:true,lbl:true},o);const dp=o.dam*.14,ly=LIP+dp,gap=GY-ly,gr=gap/24;
+  const stag=168+o.dam*.07;let s="";const cls=o.anim?'class="flow"':"";
+  [36,56,76,96,114,130,144,156,164,172].filter(y=>y<stag-2).forEach(y0=>{const off=3+(stag-y0)*.42,P=[];
+    for(let x=0;x<=600;x+=12){let y;
+      if(x<54){const t=topY(54)-off,w=Math.exp(-(54-x)/30);y=y0-Math.max(0,y0-t)*w}
+      else if(x<=540){y=y0-Math.max(0,y0-(topY(x)-off))}
+      else{const t=120-off+(x-540)*.22;y=y0-Math.max(0,y0-t)*Math.exp(-(x-540)/90)}
+      P.push([x,y])}
+    const near=Math.exp(-off/16);s+=`<path ${cls} d="${smooth(P)}" fill="none" stroke="${jet(.5+.35*near+o.dam*.0008)}" stroke-width="1.5" stroke-opacity=".9"/>`});
+  const nUnder=Math.max(1,R(4*gr)),below=[178,186,194,202,208].filter(y=>y>stag+2);
+  below.forEach((y0,k)=>{if(k<nUnder){const yu=ly+gap*(k+1)/(nUnder+1),P=[];
+      for(let x=0;x<=600;x+=12){let y;if(x<56)y=lerp(y0,yu,sm((x+10)/66));else if(x<546){y=yu;if(o.diff&&x>66&&x<112)y=yu-(x-66)/46*Math.max(0,(ly-(LIP-3)))*.5}else y=lerp(yu,yu-10,sm((x-546)/60));P.push([x,y])}
+      s+=`<path ${cls} d="${smooth(P)}" fill="none" stroke="${jet(.62+.3*(1-gr)+(o.spl?.06:0))}" stroke-width="1.5"/>`}
+    else{const P=[[0,y0],[30,y0+.5],[48,y0+1]];s+=line(P,`stroke="${jet(.3)}" stroke-width="1.5" stroke-opacity=".8"`)+`<circle cx="50" cy="${y0+1}" r="2.6" fill="${K.f}"/>`}});
+  if(o.lbl&&below.length>nUnder)s+=txt(4,GY+20,"⊙ pushed round the sides","");
+  if(o.dam>0&&!o.diff){const rx=10+o.dam*.3,ry=Math.max(3,(GY-ly)*.3+2),cx=70+rx,cy=ly+ry+1;
+    s+=`<ellipse class="flow" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="${jet(.12)}" stroke-width="2" stroke-dasharray="10 6"/>`;
+    if(o.lbl)s+=txt(200,GY+20,"↖ slow recirculation behind the airdam","s")}
+  s+=`<circle cx="${o.spl?56-o.spl*.2+3:54}" cy="${o.spl?ly-1:stag}" r="4" fill="${K.l}"/>`; 
+  return s}
+
+/* ===== hero ===== */
+$("d4Hero").innerHTML=wrap(flowSide({dam:100,spl:150,anim:true,lbl:false})+stock({dam:100,spl:150,spo:{H:80,a:35}})+ground()+
+  `<g font-family="JetBrains Mono" font-size="12">`+txt(70,232,"airdam","")+`<line x1="62" y1="221" x2="62" y2="206" stroke="#aeb8c9"/>`+txt(4,200,"splitter","p")+txt(596,80,"rear spoiler","p","end")+`<circle cx="430" cy="232" r="4" fill="${K.l}"/>`+txt(438,236,"stagnation point","l")+`</g>`,"Stock car with an airdam, splitter and rear spoiler","0 0 600 240");
+
+/* ===== 1 history ===== */
+const HIST=[
+ {y:"1956",n:"1956",t:"May's forgotten wing",tag:"Prelude",x:"Michael May bolted a wing above his Porsche-engined car. It was banned, then ignored or not understood, and forgotten.",k:"Downforce had to be found again.",art:()=>car({body:"cigar",rearWing:"big",down:2,label:"1950s car with a wing"})},
+ {y:"1960s",n:"1960s",t:"Fast cars go light",tag:"The problem",x:"Top speeds rose and drag-cutting streamlining made shapes that actually made lift. Closed-wheel production and GT cars became unstable at speed, especially at Le Mans and on the US superspeedways.\nWhichever end lost grip first was probably the end racers studied first.",k:"Open-wheelers suffered less: their shape makes less lift.",art:()=>car({body:"sports",lift:3,label:"Closed-wheel car lifting at speed"})},
+ {y:"Chin spoiler",n:"Front",t:"Chin spoilers",tag:"Anti-lift device",x:"Little more than a flat, rigid sheet bolted upright, or nearly upright, under the lower front panel. Simple, but it blocks air from rushing under the car.",k:"The crudest front spoiler, and still effective.",art:()=>wrap(stock({spl:0})+`<path d="M58 ${LIP-6} L60 ${LIP+14}" stroke="${K.p}" stroke-width="4"/>`+ground(),"Chin spoiler")},
+ {y:"Airdam",n:"Front",t:"Airdams",tag:"Anti-lift device",x:"A deeper, shaped panel that extends down from the front of the car to cut the car-to-ground gap. Today they're integrated beautifully into road car designs, and made bigger on race cars.",k:"Less air underneath, less lift.",art:()=>wrap(stock({dam:100})+ground(),"Airdam")},
+ {y:"Ridge spoiler",n:"Rear",t:"Rear 'ridge' spoilers",tag:"Anti-lift device",x:"A lip or ridge across the tail. Among the first rear anti-lift devices, and the start of every rear spoiler since.",k:"Balancing the rear once the front stopped lifting.",art:()=>wrap(stock({spo:{H:50,a:30}})+ground(),"Rear spoiler")},
+ {y:"Splitter",n:"Later",t:"Front splitters",tag:"Augmenting the airdam",x:"Later, splitters were added to the airdam's lower lip: a horizontal plate jutting forward, tapping the high pressure ahead of the nose.",k:"Turned lift reduction into real downforce.",art:()=>wrap(stock({dam:100,spl:150})+ground(),"Airdam with splitter")},
+ {y:"NASCAR",n:"Today",t:"NASCAR: rule-book devices",tag:"This chapter's test car",x:"NASCAR strictly defines its airdams, splitters and rear spoilers. This chapter's CFD uses a generic full-size NASCAR-style model, so the studies are academic exercises to show the mechanisms and the size of the forces.",k:"A blunt nose, a rough underside and a flat-plate spoiler.",art:()=>wrap(flowSide({dam:75,spl:100})+stock({dam:75,spl:100,spo:{H:60,a:40}})+ground(),"NASCAR-style CFD model")}];
+stepper("d4HistY","d4HistS",HIST);
+
+/* ===== 2 airdam ===== */
+(function(){
+  function topView(dam){const gr=1-dam/100*.55;let s=`<rect x="60" y="70" width="480" height="100" rx="34" fill="#2d3c54" stroke="#7f8ea8"/><rect x="230" y="84" width="200" height="72" rx="14" fill="#0d1420" stroke="#4b5870"/>`;
+    [[138,64],[138,176],[452,64],[452,176]].forEach(([x,y])=>s+=`<rect x="${x-22}" y="${y-8}" width="44" height="16" rx="3" fill="#0a0c10" stroke="#3a4558"/>`);
+    for(let y0=14;y0<=226;y0+=12){const d=y0-120,ad=Math.abs(d),sg=Math.sign(d)||1;
+      if(ad<50*gr){const P=[];for(let x=0;x<=600;x+=15)P.push([x,y0+d*.08*sm((x-20)/60)*(1-sm((x-540)/60))]);s+=line(P,`stroke="${jet(.72)}" stroke-width="1.3" stroke-dasharray="4 4"`)}
+      else{const tgt=ad<50?120+sg*(54+(ad-50*gr)*.5):y0+sg*14*Math.max(0,1-(ad-50)/70)*(2-gr),P=[];
+        for(let x=0;x<=600;x+=12){let y=lerp(y0,tgt,sm((x+5)/60));if(x>540)y=lerp(tgt,y0,sm((x-540)/70));P.push([x,y])}
+        s+=`<path class="flow" d="${smooth(P)}" fill="none" stroke="${jet(ad<50?.55:.45)}" stroke-width="1.4"/>`}}
+    s+=txt(546,18,"centreline at 200 mm","","end");return mk("0 0 600 240",s,"Streamlines seen from above")}
+  function trend(dam){const X=d=>70+d*4.6,Y=v=>170-v*560;let s=`<line x1="60" y1="200" x2="560" y2="200" stroke="${K.edge}"/><line x1="60" y1="20" x2="60" y2="200" stroke="${K.edge}"/>`;
+    [0,50,75,100].forEach(d=>s+=txt(X(d),218,d+" mm","","middle"));s+=txt(310,236,"airdam depth","","middle");
+    const F=[[0,0],[50,.144],[75,.204],[100,.24]];s+=line(F.map(([d,v])=>[X(d),Y(v)]),`stroke="${K.s}" stroke-width="2.5"`)+F.map(([d,v])=>`<circle cx="${X(d)}" cy="${Y(v)}" r="${d===dam?7:4}" fill="${K.s}"/>`+(d?txt(X(d)-6,Y(v)-10,v.toFixed(3),"s","end"):"")).join("");
+    s+=line([[X(0),Y(0)],[X(100),Y(.2)]],`stroke="${K.g}" stroke-width="2" stroke-dasharray="6 4"`)+txt(X(100)+4,Y(.2)+14,"total","g");
+    s+=line([[X(0),Y(0)],[X(100),Y(-.03)]],`stroke="${K.l}" stroke-width="2" stroke-dasharray="6 4"`)+txt(X(100)+4,Y(-.03)+4,"rear","l");
+    s+=line([[X(0),110],[X(100),150]],`stroke="${K.p}" stroke-width="2" stroke-dasharray="2 4"`)+txt(X(100)+4,154,"drag","p");
+    s+=txt(70,30,"ΔC_DfF, front downforce (book)","s");return mk("0 0 600 245",s,"Airdam depth trends")}
+  const INFO={0:["No airdam","Lots of air dives under the car into the rough underside. The stagnation point is high on the nose."],
+    50:["50 mm airdam","Less air under the car; more pushed round the sides and over the bonnet. A small slow-moving recirculation forms behind the lip."],
+    75:["75 mm airdam","The trend continues: the stagnation point drops, more air goes over the bonnet, and the recirculation grows."],
+    100:["100 mm airdam","Clearly less air passes beneath and more goes round the sides. The stagnation point is lower, so more air goes over the bonnet. Behind the airdam: a region of low-velocity recirculation."]};
+  function draw(d){$("d4DamSide").innerHTML=wrap(flowSide({dam:d})+stock({dam:d})+ground(),"Side streamlines with "+d+" mm airdam","0 0 600 250");
+    $("d4DamTop").innerHTML=topView(d);$("d4DamTrend").innerHTML=trend(d);
+    const i=INFO[d];$("d4DamCard").innerHTML=`<span class="pill">${d?"With airdam":"Baseline"}</span><h3>${i[0]}</h3><p>${i[1]}</p><p class="muted" style="font-size:14px;margin:0">Air that used to go under now goes three ways: round the sides, over the bonnet, or through the smaller gap faster.</p>`}
+  seg("d4DamSeg",b=>draw(+b.dataset.d));draw(100)})();
+
+/* ===== 3 ΔCp plots ===== */
+(function(){
+  const topPts=[];for(let x=54;x<=540;x+=6)topPts.push([x,topY(x)]);
+  function surf(mode){let s=stock({dam:100,wheels:false,num:false,body:"#1a2230"});
+    const dz=x=>x<214?.35*sm((214-x)/40)*sm((x-58)/14):0, dx=x=>x<214?-.6*sm((214-x)/40)*sm((x-58)/14):0;
+    for(let i=0;i<topPts.length-1;i++){const a=topPts[i],b=topPts[i+1],v=mode==="z"?dz(a[0]):dx(a[0]);s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${dv(v,.8)}" stroke-width="7" stroke-linecap="round"/>`}
+    for(let x=62;x<546;x+=6){const v=mode==="z"?(x<330?-1.1*Math.exp(-(x-66)/120):.12*sm((x-330)/60)):(x>160&&x<440?-.45:-.1);s+=`<line x1="${x}" y1="193" x2="${x+6}" y2="193" stroke="${dv(v,.8)}" stroke-width="7"/>`}
+    s+=`<rect x="53" y="${LIP-4}" width="14" height="${14+4}" fill="${mode==="x"?dv(1,1):dv(0,1)}" stroke="#aeb8c9"/>`;
+    WH.forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="24" fill="${mode==="x"?dv(-.45,.8):"#0a0c10"}" stroke="#3a4558" stroke-width="2"/><circle cx="${x}" cy="${y}" r="11" fill="#1b2230"/>`);
+    for(let i=0;i<=20;i++)s+=`<rect x="${380+i*9}" y="20" width="9" height="10" fill="${dv((i-10)/10,1)}"/>`;
+    s+=mode==="z"?txt(380,46,"downforce","s")+txt(569,46,"lift","l","end"):txt(380,46,"less drag","s")+txt(569,46,"more drag","l","end");
+    s+=ground()+txt(80,108,mode==="z"?"bonnet: a little more lift":"bonnet: less drag","p")+txt(150,234,mode==="z"?"underside: big extra suction":"wheels, floor and clutter: less drag","s")+(mode==="z"?txt(400,234,"rear underside: slight lift","l"):txt(20,176,"airdam face","l"));
+    return wrap(s,mode==="z"?"Change in vertical pressure with an airdam":"Change in fore-aft pressure with an airdam","0 0 600 245")}
+  const TB={z:[["Bonnet, front part","Small rise in upward pressure","A little extra lift"],["Underside, front half","Large drop in pressure (suction)","Big downforce gain"],["Underside, rear","Slight rise","Some lift at the rear"],["Net","","Downforce gain, concentrated at the front"]],
+    x:[["Airdam face","Air runs into it","More drag"],["Bonnet, front part","Lower rearward pressure","Less drag"],["Wheels","Less air hitting them","Less drag"],["Underfloor and clutter","Less mass flow","Less drag"],["Net","","Overall drag decrease"]]};
+  function draw(m){$("d4DcpArt").innerHTML=surf(m);$("d4DcpCap").textContent=m==="z"?"ΔCp_Z sketch: reds and yellows mean extra lift, blues and greens extra downforce.":"ΔCp_X sketch: red means more rearward pressure (drag), blue less.";
+    $("d4DcpTbl").innerHTML=`<thead><tr><th>Region</th><th>Pressure change</th><th>Effect</th></tr></thead><tbody>${TB[m].map(r=>`<tr${r[0]==="Net"?' style="font-weight:700"':""}><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody>`}
+  seg("d4DcpSeg",b=>draw(b.dataset.m));draw("z")})();
+
+/* ===== 4 Bernoulli stepper ===== */
+(function(){
+  const hl=(x,y,rx,ry)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${K.p}" fill-opacity=".12" stroke="${K.p}" stroke-width="2" stroke-dasharray="5 4"/>`;
+  const chain=(a,b,c,ok)=>`<g transform="translate(330 18)"><rect width="262" height="30" rx="6" fill="#0b0f15" stroke="${ok?K.g:K.l}"/>${txt(10,20,a+"  →  "+b+"  →  "+c,ok?"g":"l")}</g>`;
+  const art=(inner)=>()=>wrap(stock({dam:100})+ground()+inner,"Airdam change","0 0 600 240");
+  const L=[
+   {y:"Bonnet",n:"01",t:"Over the bonnet: less drag, more lift",tag:"Bernoulli ✓",x:"The lower stagnation point sends more air over the bonnet, so it speeds up and static pressure drops. The bonnet slopes, so that lower pressure has a forward part (less drag) and an upward part (more lift).",k:"V ↑ → p ↓, acting on a sloped surface.",
+    art:art(hl(130,128,70,16)+vec(150,124,150,100,"l",3)+vec(112,128,128,128,"s",3)+chain("V ↑","p ↓","lift ↑, drag ↓",true))},
+   {y:"Airdam face",n:"02",t:"On the airdam: extra drag",tag:"Bernoulli ✓",x:"Air runs into the airdam and comes virtually to a stop. Low velocity means high static pressure, close to stagnation (Cp ≈ +1), pushing the airdam backwards.",k:"V → 0, p → maximum.",
+    art:art(hl(56,LIP+4,14,16)+vec(30,LIP+4,52,LIP+4,"l",4)+chain("V → 0","p ↑","drag ↑",true))},
+   {y:"Under the lip",n:"03",t:"Through the smaller gap",tag:"Bernoulli ✓",x:"The air that does get under is squeezed through a smaller gap, so it speeds up locally and its pressure drops. Splitters exploit this next.",k:"Smaller gap, faster air, lower pressure.",
+    art:art(hl(62,LIP+16,20,7)+chain("gap ↓, V ↑","p ↓","suction",true))},
+   {y:"Behind airdam",n:"04",t:"Behind the airdam: the odd one",tag:"Bernoulli ✗ (on its own)",x:"Here the air is slow and recirculating, yet the pressure drops. Simple Bernoulli says slow air should mean high pressure. This needs losses to explain it: see Part 5.",k:"V ↓ but p ↓ too. Energy has been lost.",
+    art:art(hl(110,200,60,10)+vec(110,196,110,222,"s",3)+chain("V ↓","p ↓ ?","losses",false))},
+   {y:"Rear underside",n:"05",t:"Under the rear: a little lift",tag:"CFD result",x:"About halfway back, the change in underside pressure turns slightly positive, so the rear gains a little lift. A change at one end of the car changing forces at the other end is something we'll see again and again.",k:"Front gains, rear loses a little: better balance.",
+    art:art(hl(420,196,110,8)+vec(420,200,420,184,"l",3)+chain("less underflow","p slightly ↑","rear lift",true))},
+   {y:"Wheels & floor",n:"06",t:"Wheels and clutter: less drag",tag:"Mass flow",x:"With less air going under the car, less of it hits the wheels, pipes, rails and cavities. That drag saving outweighs the airdam's own drag on this rough-bottomed car.",k:"Net: drag goes down.",
+    art:art(hl(300,192,170,10)+WH.map(([x,y])=>hl(x,y,28,28)).join("")+chain("mass flow ↓","less hits clutter","drag ↓",true))}];
+  stepper("d4BernY","d4BernS",L)})();
+
+/* ===== 5 non-Bernoulli centreline ===== */
+(function(){
+  function plot(m){const X=x=>60+x*520,Y=v=>110-v*80;let s=`<rect x="60" y="14" width="520" height="16" rx="3" fill="#1c2635"/><rect x="60" y="14" width="10" height="24" fill="#7d8aa0"/>`+txt(76,26,"car underside, front → rear","");
+    s+=`<line x1="60" y1="${Y(0)}" x2="580" y2="${Y(0)}" stroke="${K.edge}"/><line x1="60" y1="${Y(1)}" x2="60" y2="${Y(-1.3)}" stroke="${K.edge}"/>`;[1,.5,0,-.5,-1].forEach(v=>s+=txt(54,Y(v)+4,v,"","end"));
+    const st=x=>x<.02?0:-1.0*Math.exp(-(x-.02)/.22)*sm(x/.04)+.1*sm((x-.5)/.15),tot=x=>x<.02?0:-.95*Math.exp(-(x-.02)/.3)*sm(x/.04)+.02,dyn=x=>tot(x)-st(x);
+    const P=f=>{const a=[];for(let x=0;x<=1.0001;x+=.01)a.push([X(x),Y(f(x))]);return a};
+    s+=line(P(st),`stroke="${K.s}" stroke-width="2.5"`)+txt(X(.24),Y(st(.2))+18,"ΔCp static","s");
+    if(m==="tot")s+=line(P(tot),`stroke="${K.l}" stroke-width="2.5"`)+txt(X(.4),Y(tot(.4))-8,"ΔCp total (losses)","l")+line(P(x=>-.12*Math.exp(-(x-.02)/.2)*sm(x/.04)),`stroke="${K.g}" stroke-width="2" stroke-dasharray="5 4"`)+txt(X(.5),Y(-.03)+18,"Δ dynamic: small (air is slow)","g");
+    s+=txt(320,230,"position along the centreline","","middle")+`<text x="18" y="${Y(0)}" class="lbl" transform="rotate(-90 18 ${Y(0)})" text-anchor="middle">change with airdam</text>`;
+    return mk("0 0 600 240",s,"Centreline pressure change with an airdam")}
+  function draw(m){$("d4NbArt").innerHTML=plot(m);$("d4NbCap").textContent=m==="st"?"Sketch of Figure 4-7: a marked drop in static pressure just behind the airdam, where the front downforce comes from.":"Sketch of Figure 4-8: total pressure has dropped behind the airdam by about as much as static pressure. The losses explain the suction."}
+  seg("d4NbSeg",b=>draw(b.dataset.m));draw("st")})();
+
+/* ===== 6 rough vs smooth ===== */
+(function(){let rough=1;const el=$("d4RoughD");
+  function draw(){const d=+el.value,own=337*(d/100)**1.2,sav=(rough?420:80)*(1-Math.exp(-d/45))/(1-Math.exp(-100/45)),net=own-sav;
+    $("d4RoughDO").textContent=d+" mm";$("d4RoughA").textContent="+"+R(own);$("d4RoughB").textContent="−"+R(sav);$("d4RoughC").textContent=(net>0?"+":"−")+R(Math.abs(net));$("d4RoughC").style.color=net>0?K.l:K.g;
+    let s=`<rect x="20" y="40" width="560" height="150" rx="40" fill="#1c2635" stroke="#7f8ea8"/>`;
+    if(rough){for(let k=0;k<6;k++)s+=`<rect x="${120+k*70}" y="${60+(k%2)*60}" width="40" height="12" rx="5" fill="#4b5870"/>`;s+=`<path d="M100 100 H520 M100 132 H520" stroke="#4b5870" stroke-width="6"/><circle cx="300" cy="160" r="14" fill="#0d1420" stroke="#4b5870"/>`}
+    const n=Math.max(1,R(7*(1-d/100*.6)));for(let k=0;k<n;k++){const y=55+k*(130/n);s+=`<path class="flow" d="M0 ${y} H600" stroke="${K.s}" stroke-opacity=".7" stroke-width="1.6"/>`}
+    s+=`<rect x="20" y="36" width="${4+d*.08}" height="158" fill="#7d8aa0"/>`+txt(300,24,"underside seen from below · lines = air under the car","","middle")+txt(300,214,n+" of 7 lines get under",(""),"middle");
+    $("d4RoughArt").innerHTML=mk("0 0 600 225",s,"Underside and flow")}
+  seg("d4RoughSeg",b=>{rough=+b.dataset.r;draw()});el.oninput=draw;draw()})();
+
+/* ===== 7 worked example ===== */
+(function(){let c=.24;const iv=$("d4ExV"),ia=$("d4ExA"),im=$("d4ExM");
+  function upd(){const V=+iv.value,A=+ia.value,m=+im.value,q=.5*1.225*V*V,F=q*c*A,fa=m*9.81/2;
+    $("d4ExVO").textContent=V+" m/s ("+R(V*3.6)+" km/h, "+R(V*2.237)+" mph)";$("d4ExAO").textContent=A.toFixed(1)+" m²";$("d4ExMO").textContent=m+" kg";
+    $("d4ExF").textContent=fmt(R(F));$("d4ExL").textContent=fmt(R(F*.2248))+" lb";$("d4ExP").textContent=R(F/fa*100)+"%";
+    $("d4ExWork").innerHTML=`q = ½ × 1.225 × ${V}² = ${fmt(R(q))} Pa<br>F = ${fmt(R(q))} × ${c.toFixed(3)} × ${A.toFixed(1)} = <b>${fmt(R(F))} N</b><br>front axle load = ${m} × 9.81 ÷ 2 = ${fmt(R(fa))} N`}
+  seg("d4ExSeg",b=>{c=+b.dataset.c;upd()});iv.oninput=ia.oninput=im.oninput=upd;upd()})();
+
+/* ===== 8 cooling ===== */
+(function(){const H=[
+  {p:[86,150],t:"Radiator exit: a bonus",x:"Road cars feed air to the radiator through a big grille, then leave it to find its own way out past the engine into the sluggish flow under the car. An airdam lowers the pressure under the front, which can suck that hot air out. The engine may run cooler, which might even allow a smaller intake and less drag. Experiment cautiously!"},
+  {p:[150,176],t:"Crankcase",x:"A front-engined car relies on air flowing over its sump to reject some heat. An airdam can starve it. You may need a radiused, ducted cut-out in the airdam to send air where it's needed."},
+  {p:[205,182],t:"Transmission",x:"The same applies to a front-wheel-drive car's transmission, and to auxiliary oil coolers: keep their airflow."},
+  {p:[138,190],t:"Brakes",x:"Ignore brake cooling at your peril. The airdam can block air that carries heat from the front brakes, and maybe the rears. Radiused brake ducts may be needed. How much depends on the category."}];
+  function draw(sel){let s=stock({dam:100,clutter:false})+ground();
+    s+=`<rect x="70" y="146" width="8" height="34" fill="${K.p}" fill-opacity=".85"/><rect x="120" y="150" width="70" height="30" rx="4" fill="#4b5870" stroke="#aeb8c9"/><rect x="190" y="160" width="40" height="20" rx="4" fill="#3a4558" stroke="#aeb8c9"/>`;
+    s+=`<path class="flow" d="M0 162 C30 162 50 164 70 164 C100 164 110 180 130 186 C150 192 180 198 240 198" fill="none" stroke="${K.s}" stroke-width="2"/><path class="flow" d="M0 172 C40 172 60 170 78 170 C100 172 104 186 120 192" fill="none" stroke="${K.l}" stroke-width="2"/>`;
+    s+=txt(64,140,"radiator","p","end")+txt(150,144,"engine","")+txt(240,156,"gearbox","");
+    H.forEach((h,i)=>s+=hotDot(h.p[0],h.p[1]-(i===3?0:0),i,i===sel,h.t));
+    $("d4CoolArt").innerHTML=wrap(s,"Cooling paths on a front-engined car","0 0 600 240");$("d4CoolCard").innerHTML=`<span class="pill">${sel+1} of 4</span><h3>${H[sel].t}</h3><p>${H[sel].x}</p><p class="muted" style="font-size:14px;margin:0">Track testing and racing may be the only way to find the real cooling needs.</p>`;hot("d4CoolArt",draw)}
+  draw(0)})();
+
+/* ===== 9 splitter ===== */
+const Q50=.5*1.225*50*50;
+const cpTop=x=>.95*Math.exp(-((x/110)**1.6)), cpBot=x=>-1.1*Math.exp(-x/90)-.15;   // x in mm ahead of the airdam face
+function splF(L){let f=0;for(let x=0;x<L;x+=2)f+=(cpTop(x+1)-cpBot(x+1))*.002;return Q50*1.8*f}
+/* nose pressure field: zoom on the front of the car, 600 x 260, face at x=300 */
+function noseField(o){o=Object.assign({L:0,mode:"b"},o);const cs=6,GYz=236,FLOOR=176,s=[];
+  const val=(x,y,spl,L)=>{const ahead=(300-x)*1.25;let v=0;
+    if(x<300){const top=y<FLOOR;v=top?.98*Math.exp(-(((300-x)/(130))**2+((y-128)/70)**2)):0;
+      if(spl&&ahead<L&&y>=FLOOR)v=cpBot(ahead)*Math.exp(-(y-FLOOR)/30);
+      if(!spl&&y>FLOOR)v+=-.35*Math.exp(-((300-x)/40))*Math.exp(-(y-FLOOR)/25);
+      if(spl&&ahead>=L&&y>FLOOR-4)v=.98*Math.exp(-(((300-x)/(130))**2+((FLOOR-128)/70)**2))*Math.exp(-(y-FLOOR)/18)}
+    else{if(y<40)v=-.3;else if(y>FLOOR){v=(spl?-.5:-.75)*Math.exp(-(x-310)/240)}}
+    if(y<40&&x>240)v=-.25*sm((x-240)/60);return v};
+  for(let x=0;x<600;x+=cs)for(let y=0;y<GYz;y+=cs){if(x>=300&&y>=40&&y<FLOOR)continue;
+    let v;if(o.mode==="d")v=val(x+3,y+3,true,150)-val(x+3,y+3,false,0);else v=val(x+3,y+3,o.mode!=="a",o.mode==="a"?0:o.L);
+    s.push(`<rect x="${x}" y="${y}" width="6.4" height="6.4" fill="${o.mode==="d"?dv(v,.9):jet((v+1.3)/2.3)}"/>`)}
+  let g=s.join("")+`<path d="M300 40 Q300 30 330 28 L600 20 L600 ${FLOOR} L300 ${FLOOR} Z" fill="#2d3c54" stroke="#aeb8c9"/>`;
+  g+=`<rect x="290" y="${FLOOR}" width="14" height="16" fill="#7d8aa0"/>`;const ly=FLOOR+16;
+  const L=o.mode==="a"?0:o.mode==="d"?150:o.L;if(L>0)g+=`<rect x="${(300-L*.8).toFixed(1)}" y="${ly-3}" width="${(L*.8+10).toFixed(1)}" height="4" fill="${K.f}"/>`;
+  g+=`<rect x="0" y="${GYz}" width="600" height="4" fill="${K.edge}"/>`;return g}
+(function(){const el=$("d4SpL");
+  function draw(){const L=+el.value,F=splF(L);$("d4SpLO").textContent=L+" mm";$("d4SpF").textContent=fmt(R(F));
+    let inb=0;for(let x=0;x<L;x+=2)if(cpTop(x)>.2)inb+=2;$("d4SpBub").textContent=L?R(inb/L*100)+"%":"–";$("d4SpM").textContent=L?"+"+fmt(R(F-splF(L-10)))+" N":"–";
+    let s=noseField({L,mode:"b"});const be=300-(110*Math.pow(Math.log(.95/.2),1/1.6))*.8;
+    s+=`<line x1="${be.toFixed(1)}" y1="40" x2="${be.toFixed(1)}" y2="190" stroke="${K.f}" stroke-dasharray="4 4"/>`+txt(be-4,36,"edge of the bubble","","end");
+    if(L>0)s+=vec(300-L*.4,150,300-L*.4,178,"f",3)+txt(300-L*.4+6,160,"high p on top","");
+    s+=txt(12,252,"ahead of the car","")+txt(310,252,"under the car","");
+    $("d4SpArt").innerHTML=mk("0 0 600 260",s,"Pressure around the nose with a splitter")}
+  el.oninput=draw;draw();
+  const CAP={a:"Airdam only: high pressure ahead of the nose, low pressure behind the airdam under the car.",b:"With a 150 mm splitter: the plate taps the high-pressure bubble on top, with very low pressure underneath. Behind the airdam the blue is paler: pressure is not as low as before.",d:"ΔCp, splitter minus airdam only: blue under the splitter, red on top of it, and a rise (red/yellow) behind the airdam under the front of the car."};
+  function cp(m){$("d4SpCp").innerHTML=mk("0 0 600 260",noseField({L:150,mode:m})+(m==="d"?txt(12,20,"blue: pressure fell · red: rose",""):txt(12,20,"red: high · blue: low","")),"Static pressure at the nose");$("d4SpCpCap").textContent=CAP[m]}
+  seg("d4SpSeg",b=>cp(b.dataset.m));cp("b");
+  $("d4SpStream").innerHTML=mk("0 110 250 140",flowSide({lbl:false,dam:100,spl:150})+stock({dam:100,spl:150})+ground(),"Streamlines round a nose with a splitter");
+  /* trend */
+  (function(){const L=[0,50,100,150],D={front:[0,8,14,16],rear:[0,-2,-3.5,-6],total:[0,6,10.5,10],drag:[0,.3,.5,.8]},X=l=>80+l*3,Y=v=>130-v*5.5;
+    let s=`<line x1="70" y1="${Y(0)}" x2="560" y2="${Y(0)}" stroke="${K.edge}"/><line x1="70" y1="20" x2="70" y2="200" stroke="${K.edge}"/>`;[-5,0,5,10,15].forEach(v=>s+=txt(64,Y(v)+4,(v>0?"+":"")+v+"%","","end"));
+    L.forEach(l=>s+=txt(X(l),222,l+" mm","","middle"));s+=txt(320,238,"splitter length (100 mm airdam)","","middle");
+    [["front",K.s],["total",K.g],["rear",K.l],["drag",K.p]].forEach(([k,c])=>{s+=line(L.map((l,i)=>[X(l),Y(D[k][i])]),`stroke="${c}" stroke-width="2.4" ${k==="drag"?'stroke-dasharray="4 4"':""}`)+L.map((l,i)=>`<circle cx="${X(l)}" cy="${Y(D[k][i])}" r="3.5" fill="${c}"/>`).join("")+txt(X(150)+10,Y(D[k][3])+4,k,{front:"s",total:"g",rear:"l",drag:"p"}[k])});
+    s+=`<circle cx="${X(100)}" cy="${Y(10.5)}" r="9" fill="none" stroke="${K.g}"/>`+txt(X(100),Y(10.5)-14,"peak total","g","middle");
+    $("d4SpTrend").innerHTML=mk("0 0 600 245",s,"Splitter length trends")})();
+  /* drag table */
+  (function(){const T=[["Body",596,577],["Wheels",213,196],["Underfloor",194,238],["Floor pipes",56,111],["Rear spoiler",267,266],["Airdam",337,317],["Splitter",0,.3]];
+    let s="";const X=v=>150+v*.65;T.forEach((r,i)=>{const y=24+i*30;s+=txt(140,y+14,r[0],"","end")+`<rect x="150" y="${y}" width="${(r[1]*.65).toFixed(1)}" height="10" fill="${K.m}"/><rect x="150" y="${y+11}" width="${Math.max(1,r[2]*.65).toFixed(1)}" height="10" fill="${K.s}"/>`;
+      const d=r[2]-r[1];s+=txt(X(Math.max(r[1],r[2]))+8,y+16,(d>0?"+":"")+R(d)+" N",d>0?"l":d<0?"g":"")});
+    s+=`<rect x="420" y="226" width="12" height="10" fill="${K.m}"/>`+txt(438,235,"100 mm airdam","")+`<rect x="420" y="242" width="12" height="10" fill="${K.s}"/>`+txt(438,251,"+ 150 mm splitter","s");
+    $("d4SpDrag").innerHTML=mk("0 0 600 260",s,"Drag on each part with and without splitter")})();
+  /* pitch */
+  (function(){const el=$("d4Pitch");function d(){const h=+el.value,ch=-h*1.1;$("d4PitchO").textContent=(h>0?"+":"")+h+" mm";
+      const ang=Math.atan2(-h*.14,314)*180/PI;let s=`<g transform="rotate(${ang.toFixed(2)} 452 214)">${stock({dam:100,spl:150,num:false})}</g>`+ground();
+      s+=`<rect x="20" y="16" width="200" height="12" rx="6" fill="#0b0f15" stroke="${K.line}"/><rect x="120" y="16" width="${Math.abs(ch)*3}" height="12" fill="${ch>0?K.s:K.l}" ${ch<0?`transform="translate(${-Math.abs(ch)*3} 0)"`:""}/>`;
+      s+=txt(230,27,"front downforce "+(ch>0?"+":"")+R(ch)+"%",ch>=0?"s":"l")+txt(20,48,h<0?"nose down (braking, or squashed by downforce)":h>0?"nose up (accelerating)":"design ride height","");
+      $("d4PitchArt").innerHTML=mk("0 0 600 240",s,"Ride height change and splitter downforce")}el.oninput=d;d()})();
+})();
+
+/* ===== 10 rearward extension ===== */
+(function(){const C=[
+  {n:"75 mm forward splitter",cd:22,cl:-145,body:null,spl:null,ext:0,slot:false,bay:.25,under:.45,note:"The reference: fitting just the forward splitter cut lift by 145 counts for 22 counts of drag. The cases below are changes from this."},
+  {n:"+ 485 mm rearward",cd:1,cl:-19,body:152,spl:-170,ext:48,slot:false,bay:.5,under:.65,note:"Half the engine bay panelled. Overall only a modest gain, but split by component, the body made 152 counts more lift while the splitter made 170 counts more downforce."},
+  {n:"+ 1,200 mm rearward",cd:-5,cl:-118,body:217,spl:-336,ext:120,slot:false,bay:.8,under:.95,note:"The whole bay panelled. The splitter's downforce almost doubled, but the body lift grew too. Trapped radiator air raised the pressure inside the bay."},
+  {n:"+ 1,200 mm and bonnet slot",cd:33,cl:-251,body:47,spl:-298,ext:120,slot:true,bay:.3,under:.85,note:"A slotted opening above the radiator exit releases the bay pressure. Most of the extra body lift disappears. The splitter loses a little (less pressure pushing down on its top), and drag rises 33 counts with this first, probably inefficient, slot."}];
+  function art(c){let s=stock({spl:75,ext:c.ext,slot:c.slot,clutter:false,num:false})+ground();
+    s+=`<path d="M62 150 L214 128 L214 186 L62 188 Z" fill="${K.l}" fill-opacity="${(c.bay*.55).toFixed(2)}"/>`+`<rect x="70" y="144" width="7" height="40" fill="${K.p}"/><rect x="110" y="150" width="70" height="30" rx="4" fill="#4b5870" stroke="#aeb8c9"/>`;
+    s+=`<rect x="${41}" y="193" width="${25+c.ext}" height="9" fill="${K.s}" fill-opacity="${c.under}"/>`;
+    s+=`<path class="flow" d="M0 166 C40 166 60 168 74 168 C100 168 110 182 ${c.ext>100?190:150} ${c.ext>100?186:192}" fill="none" stroke="${K.l}" stroke-width="2"/>`;
+    if(c.slot)s+=`<path class="flow" d="M100 168 C108 150 116 138 122 120 C126 110 150 100 200 96" fill="none" stroke="${K.l}" stroke-width="2"/>`;
+    if(c.body!=null){const b=c.body*.1,p=-c.spl*.06;s+=vec(160,118,160,118-b,"l",4)+txt(168,118-b+8,"body lift +"+c.body,"l")+vec(300,150,300,150+p,"s",4)+txt(308,150+p-2,"splitter downforce "+c.spl,"s")}
+    s+=txt(14,232,"blue: low pressure under the plate · red: pressure inside the engine bay","");
+    return mk("0 0 600 245",s,c.n)}
+  function bars(c){if(c.body==null)return `<p class="muted" style="margin:0">${c.note}</p>`;const W=v=>Math.abs(v)/3.5;
+    const row=(l,v,col)=>`<div style="display:grid;grid-template-columns:110px 1fr 60px;gap:8px;align-items:center;font-size:14px"><span>${l}</span><span style="position:relative;height:12px;background:#0b0f15;border-radius:3px"><i style="position:absolute;top:0;bottom:0;${v<0?"right:50%":"left:50%"};width:${W(v)/2}%;background:${col};border-radius:2px"></i><i style="position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:${K.edge}"></i></span><b class="mono" style="text-align:right">${v>0?"+":""}${v}</b></div>`;
+    return `${row("Body ΔC<sub>L</sub>",c.body,K.l)}${row("Splitter ΔC<sub>L</sub>",c.spl,K.s)}${row("Total ΔC<sub>L</sub>",c.cl,K.g)}${row("Total ΔC<sub>D</sub>",c.cd,K.p)}<p class="muted" style="font-size:13.5px;margin:0">Counts against the 75 mm forward splitter. Negative C<sub>L</sub> = less lift.</p><p style="margin:0">${c.note}</p>`}
+  function draw(i){const c=C[i];$("d4ExtArt").innerHTML=art(c);$("d4ExtCap").textContent=c.n+": sketch of the pressure in and under the front compartment (like Figures 4-14 and 4-15).";$("d4ExtCard").innerHTML=`<span class="pill">${i?"Change vs forward splitter":"Reference"}</span><h3>${c.n}</h3>${bars(c)}`}
+  seg("d4ExtSeg",b=>draw(+b.dataset.i));draw(2);
+  /* duct */
+  const half=(ox,duct)=>{let s=`<g transform="translate(${ox} 0)"><path d="M10 150 L30 120 L270 100 L270 210 L10 210 Z" fill="#2d3c54" stroke="#7f8ea8"/><rect x="40" y="130" width="8" height="60" fill="${K.p}"/><rect x="110" y="140" width="90" height="50" rx="5" fill="#4b5870"/>`;
+    s+=`<path d="M48 130 L80 125 L270 100 L270 210 L48 210Z" fill="${K.l}" fill-opacity="${duct?.08:.4}"/>`;
+    if(duct)s+=`<path d="M48 132 C70 132 80 122 90 108 L96 100 L76 102 L66 114 C60 120 54 124 48 126Z" fill="#7d8aa0"/><path class="flow" d="M0 160 H40 C60 160 70 140 84 112 C90 100 120 90 200 88" fill="none" stroke="${K.l}" stroke-width="2.2"/>`;
+    else s+=`<path class="flow" d="M0 160 H40 C70 160 80 170 100 196 C120 210 160 212 280 214" fill="none" stroke="${K.l}" stroke-width="2.2"/>`;
+    s+=`<rect x="0" y="206" width="280" height="4" fill="${K.s}"/>`+txt(140,236,duct?"ducted exit through the bonnet":"air dumped into the bay","","middle")+`</g>`;return s};
+  $("d4DuctArt").innerHTML=mk("0 0 600 245",half(10,false)+half(310,true),"Radiator ducting")})();
+
+/* ===== 11 leading edge + stiffness ===== */
+(function(){const CAP={sharp:"Sharp edge: the air can't turn the corner. It separates under the plate, losing energy and velocity, and less downforce follows.",radius:"Radiused edge on a thick splitter: the air is eased under the plate and stays attached, fast and low in pressure.",up:"Thin sheet with an upturned lip: the lip lines up with the air diving under it, so it stays attached."};
+  function draw(e){let s="";const y0=120,th=e==="up"?4:12;
+    if(e==="sharp")s+=`<rect x="200" y="${y0}" width="400" height="${th}" fill="#c9a46a"/>`;
+    if(e==="radius")s+=`<path d="M206 ${y0} H600 V${y0+th} H206 A6 6 0 0 1 206 ${y0}Z" fill="#c9a46a"/>`;
+    if(e==="up")s+=`<path d="M184 ${y0-16} Q196 ${y0} 214 ${y0} H600 V${y0+th} H214 Q192 ${y0+th} 180 ${y0-14}Z" fill="#c9a46a"/>`;
+    for(let k=0;k<4;k++){const y=40+k*18;s+=`<path class="flow" d="${smooth([[0,y+40],[150,y+40-k*2],[200,y+30-k*3],[300,y+20],[600,y+18]])}" fill="none" stroke="${K.p}" stroke-opacity=".7" stroke-width="1.5"/>`}
+    s+=`<path class="flow" d="${smooth([[0,152],[150,150],[196,y0+2],[210,y0+th/2]])}" fill="none" stroke="${K.l}" stroke-width="2"/>`;
+    for(let k=0;k<4;k++){const yy=y0+th+8+k*14;
+      if(e==="sharp"){s+=`<path class="flow" d="${smooth([[0,yy+24],[150,yy+20],[200,yy+k*2],[260,yy+16+k*4],[400,yy+8],[600,yy+4]])}" fill="none" stroke="${jet(.4)}" stroke-width="1.5"/>`}
+      else s+=`<path class="flow" d="${smooth([[0,yy+24],[150,yy+16],[205,yy-2],[300,yy-2],[600,yy-2]])}" fill="none" stroke="${jet(.85)}" stroke-width="1.5"/>`}
+    if(e==="sharp")s+=`<g class="spin" style="animation-duration:2s"><ellipse cx="245" cy="${y0+th+10}" rx="40" ry="8" fill="none" stroke="${K.s}" stroke-width="2" stroke-dasharray="8 5"/></g>`+txt(290,y0+th+26,"separation bubble","s");
+    s+=`<rect x="0" y="226" width="600" height="4" fill="${K.edge}"/>`+txt(16,20,"splitter leading edge, side view (zoomed)","");
+    $("d4EdgeArt").innerHTML=mk("0 0 600 240",s,CAP[e]);$("d4EdgeCap").textContent=CAP[e]}
+  seg("d4EdgeSeg",b=>draw(b.dataset.e));draw("sharp");
+  const iv=$("d4StV"),ia=$("d4StA"),ic=$("d4StC");function st(){const V=+iv.value,A=+ia.value,c=+ic.value,q=.5*1.225*V*V,F=q*A*c;
+    $("d4StVO").textContent=V+" m/s ("+R(V*3.6)+" km/h)";$("d4StAO").textContent=A.toFixed(2)+" m²";$("d4StCO").textContent=c.toFixed(1);
+    $("d4StF").textContent=fmt(R(F));$("d4StKg").textContent=fmt(R(F/9.81));$("d4StP").textContent=(F/9.81/80).toFixed(1);
+    $("d4StW").innerHTML=`F = ½ρV² × A × ΔCp = ${fmt(R(q))} × ${A.toFixed(2)} × ${c.toFixed(1)} = <b>${fmt(R(F))} N</b>`}
+  iv.oninput=ia.oninput=ic.oninput=st;st()})();
+
+/* ===== 12 Porsche ===== */
+(function(){const B={cd:.914,cl:-1.098,f:-.231,r:-.867},D=[[0,0,0,0],[4,-120,-181,61],[2,-158,-246,88],[0,-189,-290,101]],NM=["None","35 mm","55 mm","75 mm"];let i=3;const iv=$("d4PoV");
+  function draw(){const d=D[i],cd=B.cd+d[0]/1000,cl=B.cl+d[1]/1000,f=B.f+d[2]/1000,r=B.r+d[3]/1000,pf=f/cl*100,V=+iv.value,q=.5*1.225*V*V;
+    $("d4PoVO").textContent=V+" m/s ("+R(V*3.6)+" km/h)";
+    $("d4PoTbl").innerHTML=`<thead><tr><th></th><th>Value</th><th>vs none (counts)</th></tr></thead><tbody>${[["C<sub>D</sub>·A",cd,d[0]],["C<sub>L</sub>·A",cl,d[1]],["C<sub>LF</sub>·A (front)",f,d[2]],["C<sub>LR</sub>·A (rear)",r,d[3]]].map(([l,v,c])=>`<tr><td>${l}</td><td class="mono">${v.toFixed(3)}</td><td class="mono">${i?(c>0?"+":"")+c:"–"}</td></tr>`).join("")}<tr><td>% on front</td><td class="mono">${pf.toFixed(1)}</td><td></td></tr></tbody>`;
+    $("d4PoFr").textContent=fmt(R(-f*q));$("d4PoRr").textContent=fmt(R(-r*q));$("d4PoBal").textContent=pf.toFixed(1)+"%";
+    let s=stock({dam:60,spl:[0,35,55,75][i],num:false,spo:{H:40,a:15},gap:true})+ground();
+    const bw=v=>-v*90;s+=vec(140,40,140,40+bw(f),"s",6)+txt(150,50,"front","s")+vec(452,40,452,40+bw(r),"s",6)+txt(462,50,"rear","s");
+    s+=`<rect x="60" y="226" width="480" height="8" rx="4" fill="#0b0f15" stroke="${K.line}"/><rect x="60" y="226" width="${4.8*pf}" height="8" rx="4" fill="${K.s}"/><line x1="${60+4.8*40}" y1="220" x2="${60+4.8*40}" y2="240" stroke="${K.p}" stroke-width="2"/>`+txt(60+4.8*40+4,250,"weight: 40% front","p");
+    $("d4PoArt").innerHTML=mk("0 0 600 256",s,"Porsche 997 downforce balance")}
+  seg("d4PoSeg",b=>{i=+b.dataset.i;draw()});iv.oninput=draw;draw()})();
+
+/* ===== 13 measuring forces ===== */
+(function(){
+  const pads=(lift,drag)=>{let s=stock({dam:60,spl:50,num:false,clutter:false})+`<rect x="0" y="214" width="600" height="26" fill="#121721"/>`;
+    WH.forEach(([x])=>s+=`<rect x="${x-26}" y="214" width="52" height="8" fill="${K.p}"/><rect x="${x-10}" y="222" width="20" height="14" fill="#4b5870" stroke="${K.p}"/>`);
+    if(lift)WH.forEach(([x])=>s+=vec(x,120,x,150,"s",4));if(drag)s+=vec(300,206,350,206,"p",4)+txt(356,210,"drag","p");return s};
+  const W=[
+   {y:"Mount",n:"01",t:"Car on four pads",tag:"In the book",x:"Each tyre sits on a pad in the floor with a load cell underneath, measuring force where the contact patch is. In MIRA's tunnel the floor is fixed and the wheels don't turn.",art:()=>mk("0 0 600 245",pads()+txt(300,30,"load cells under each tyre contact patch","p","middle"),"Car on load-cell pads")},
+   {y:"Wind off",n:"02",t:"Read the loads with no wind",tag:"Beyond the book",x:"With the fan off, the cells read the car's static weight on each axle. These 'tare' readings are the zero point.",art:()=>mk("0 0 600 245",pads()+vec(140,60,140,100,"m",3)+vec(452,60,452,100,"m",3)+txt(300,40,"static weight only","","middle"),"Wind-off readings")},
+   {y:"Speed",n:"03",t:"Run at a set speed and measure q",tag:"Beyond the book",x:"Bring the air to a steady test speed. The tunnel measures dynamic pressure q = ½ρV² directly, from a pitot-static probe or the pressure drop into the test section, and air density from temperature and barometric pressure.",art:()=>mk("0 0 600 245",pads()+Array.from({length:5},(_,k)=>vec(4,40+k*32,46,40+k*32,"s",2.5)).join("")+`<path d="M20 30 h40 v-8" stroke="${K.f}" stroke-width="2" fill="none"/>`+txt(66,26,"pitot: q = ½ρV²",""),"Tunnel running")},
+   {y:"Forces",n:"04",t:"Subtract to get aero forces",tag:"In the book",x:"Downforce on each axle = loaded reading minus wind-off reading (a smaller reading means lift). Drag is the horizontal force the pads or balance feel, pushing the car backwards. Front and rear are measured separately, which gives the balance.",art:()=>mk("0 0 600 245",pads(true,true)+txt(140,110,"ΔF front","s","middle")+txt(452,110,"ΔF rear","s","middle"),"Aerodynamic forces")},
+   {y:"Coefficients",n:"05",t:"Turn forces into coefficients",tag:"In the book",x:"Use the lift and drag equations backwards: C = F ÷ (q · A), with A the frontal area. Often C·A (force ÷ q) is quoted instead, which needs no area. Changes are given in counts: 1 count = 0.001.",k:"C_L = L ÷ (½ρV²A),  C_D = D ÷ (½ρV²A)",art:()=>mk("0 0 600 245",`<text x="300" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="30" fill="${K.f}">C = F ÷ (½ρV²·A)</text>`+txt(300,160,"0.400 → 0.390 is a change of 10 counts","p","middle"),"Coefficient formula")},
+   {y:"Corrections",n:"06",t:"Correct and compare",tag:"Beyond the book",x:"Real tunnels apply corrections for blockage (the model squeezing the airflow) and for the tunnel's own boundary layer. A fixed floor and still wheels distort flow near the ground, so trust trends more than absolute numbers there.",k:"What works in the tunnel usually works on track.",art:()=>mk("0 0 600 245",`<rect x="20" y="30" width="560" height="184" fill="none" stroke="${K.edge}" stroke-dasharray="5 4"/>`+pads()+txt(300,24,"tunnel walls squeeze the flow: blockage correction","","middle"),"Tunnel corrections")}];
+  const C=[
+   {y:"Solve",n:"01",t:"Converge the solution",tag:"Ch 3",x:"Run the solver until residuals have fallen and the force monitors have settled. Every cell now has its velocity and pressure.",art:()=>mk("0 0 600 245",flowSide({dam:60,spl:50})+stock({dam:60,spl:50,num:false})+ground(),"Converged CFD")},
+   {y:"Faces",n:"02",t:"Every surface face knows p and τ",tag:"Beyond the book",x:"The car's surface is made of thousands of mesh faces. Each has a pressure p acting along its normal and a wall shear stress τ (skin friction) acting along the surface.",art:()=>{let s=stock({num:false,clutter:false,wheels:false,body:"#1a2230"});for(let i=0;i<TOP.length-1;i++){const a=TOP[i],b=TOP[i+1],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);s+=vec(mx-dy/l*26,my+dx/l*26,mx-dy/l*2,my+dx/l*2,i<4?"l":"s",2)+`<circle cx="${a[0]}" cy="${a[1]}" r="2.5" fill="${K.f}"/>`}return mk("0 0 600 245",s+ground()+txt(300,30,"pressure on each face, along its normal","","middle"),"Surface faces")}},
+   {y:"Integrate",n:"03",t:"Add up face forces",tag:"Beyond the book",x:"Force on a face = (p − p∞) × area × normal, plus τ × area. Summing over every face gives the total force vector. The X part is drag, the Z part lift or downforce.",k:"F = Σ (p − p∞)·A·n + Σ τ·A",art:()=>mk("0 0 600 245",`<text x="300" y="100" text-anchor="middle" font-family="JetBrains Mono" font-size="24" fill="${K.f}">F = Σ (p − p∞)·A·n̂ + Σ τ·A</text>`+vec(300,140,380,140,"p",4)+txt(386,144,"X: drag","p")+vec(300,140,300,200,"s",4)+txt(308,200,"Z: downforce","s"),"Integration")},
+   {y:"Components",n:"04",t:"Split by part and axle",tag:"In the book",x:"Because each face belongs to a named part, CFD gives forces on individual components (body, wheels, splitter, spoiler), something a tunnel can't. Taking moments about the axles splits downforce into front and rear.",art:()=>mk("0 0 600 245",stock({dam:100,spl:150,spo:{H:60,a:35},num:false})+ground()+txt(30,236,"splitter","p")+txt(260,110,"body","")+txt(520,90,"spoiler","p")+txt(430,236,"wheels",""),"Forces per component")},
+   {y:"Coefficients",n:"05",t:"Divide by q × A",tag:"In the book",x:"Exactly as in the tunnel: C = F ÷ (½ρV²A), using the same reference area, so CFD and tunnel results compare directly. Many teams report C·A and counts.",art:()=>mk("0 0 600 245",`<text x="300" y="120" text-anchor="middle" font-family="JetBrains Mono" font-size="30" fill="${K.f}">C = F ÷ (½ρV²·A)</text>`,"Coefficient formula")}];
+  const st=stepper("d4MsY","d4MsS",W);seg("d4MsSeg",b=>st.set(b.dataset.m==="wt"?W:C));
+  const iv=$("d4LcV"),f=$("d4LcF"),r=$("d4LcR"),dg=$("d4LcD"),F0=4120,R0=6180,A=2.1;
+  function lc(){const V=+iv.value,q=.5*1.225*V*V,dF=+f.value-F0,dR=+r.value-R0,D=+dg.value,L=-(dF+dR);
+    $("d4LcVO").textContent=V+" m/s";$("d4LcFO").textContent=fmt(+f.value)+" N";$("d4LcRO").textContent=fmt(+r.value)+" N";$("d4LcDO").textContent=fmt(D)+" N";
+    $("d4LcWork").innerHTML=`q = ½ × 1.225 × ${V}² = ${fmt(R(q))} Pa<br>front: ${fmt(+f.value)} − ${fmt(F0)} = ${dF>0?"+":""}${fmt(dF)} N<br>rear: ${fmt(+r.value)} − ${fmt(R0)} = ${dR>0?"+":""}${fmt(dR)} N<br>C<sub>L</sub> = ${fmt(R(L))} ÷ (${fmt(R(q))} × ${A}) = <b>${(L/q/A).toFixed(3)}</b>`;
+    const out=[["C<sub>L</sub>",(L/q/A).toFixed(3)],["C<sub>L</sub>·A",(L/q).toFixed(3)],["C<sub>D</sub>",(D/q/A).toFixed(3)],["−L/D",(-L/D).toFixed(2)],["% on front",(dF+dR?R(dF/(dF+dR)*100):0)+"%"],["Downforce",fmt(R(-L))+" N"]];
+    $("d4LcOut").innerHTML=out.map(o=>`<div><b style="font-size:26px">${o[1]}</b><span>${o[0]}</span></div>`).join("")}
+  iv.oninput=f.oninput=r.oninput=dg.oninput=lc;lc()})();
+
+/* ===== 14 front diffusers ===== */
+(function(){
+  function cpPlot(on){const X=x=>60+x*520,Y=v=>100-v*70;let s=`<line x1="60" y1="${Y(0)}" x2="580" y2="${Y(0)}" stroke="${K.edge}"/><line x1="60" y1="${Y(1)}" x2="60" y2="${Y(-1.6)}" stroke="${K.edge}"/>`;[1,0,-1].forEach(v=>s+=txt(54,Y(v)+4,v,"","end"));
+    s+=`<rect x="${X(0)}" y="208" width="${X(.3)-X(0)}" height="5" fill="${K.p}"/><path d="M${X(.3)} 210 L${X(.6)} 196" stroke="${K.g}" stroke-width="4" stroke-opacity="${on?1:.2}"/>`+txt(X(.15),232,"splitter","p","middle")+txt(X(.45),232,"diffuser","g","middle")+txt(X(.8),232,"floor","","middle");
+    const a=x=>x<.3?-1.05-.1*x:-.7*Math.exp(-(x-.3)/.25)+(-.1),b=x=>x<.3?-1.3:x<.45?-1.3+((x-.3)/.15)*.6:x<.6?-.7+((x-.45)/.15)*.45:-.25*Math.exp(-(x-.6)/.3)-.05;
+    const P=f=>{const r=[];for(let x=0;x<=1.0001;x+=.01)r.push([X(x),Y(f(x))]);return r};
+    s+=line(P(a),`stroke="${on?K.m:K.s}" stroke-width="${on?1.5:2.5}" ${on?'stroke-dasharray="5 4"':""}`)+line(P(b),`stroke="${on?K.s:K.m}" stroke-width="${on?2.5:1.5}" ${on?"":'stroke-dasharray="5 4"'}`);
+    s+=txt(X(.62),Y(-.75)-6,"without",on?"":"s")+txt(X(.06),Y(-1.3)+18,"with diffuser",on?"s":"")+txt(64,18,"static Cp under the car (centreline)","");
+    s+=on?`<circle cx="${X(.55)}" cy="${Y(b(.55))}" r="8" fill="none" stroke="${K.l}"/>`+txt(X(.55)+12,Y(b(.55))-4,"steep rise: separation","l"):"";
+    return mk("0 0 600 245",s,"Pressure under splitter and diffuser")}
+  function draw(on){$("d4FdStream").innerHTML=mk("0 110 280 140",flowSide({lbl:false,dam:100,spl:150,diff:on})+stock({dam:100,spl:150,diff:on})+ground()+(on?`<ellipse class="flow" cx="104" cy="196" rx="8" ry="3" fill="none" stroke="${K.l}" stroke-width="1.5" stroke-dasharray="4 3"/>`:""),"Streamlines with and without front diffuser");$("d4FdCp").innerHTML=cpPlot(on)}
+  seg("d4FdSeg",b=>draw(b.dataset.m==="1"));draw(true);
+  const oil=()=>{let s=`<rect x="60" y="30" width="480" height="180" rx="6" fill="#3a404b"/>`;const r=rng(8);
+    for(let x=70;x<540;x+=14)for(let y=40;y<204;y+=14){const inC=y>90&&y<150&&x>330;const ang=inC?PI+(r()-.5)*1.4:(r()-.5)*.25;s+=`<line x1="${x}" y1="${y}" x2="${(x+9*Math.cos(ang)).toFixed(1)}" y2="${(y+9*Math.sin(ang)).toFixed(1)}" stroke="#f3e7b8" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="1.6" fill="#ffd36a"/>`}
+    s+=`<rect x="330" y="88" width="210" height="64" fill="none" stroke="${K.l}" stroke-dasharray="5 4"/>`+txt(334,82,"centre third: reversed, separated","l")+vec(70,224,140,224,"s",2.5)+txt(146,228,"flow (diffuser seen from below)","s");return mk("0 0 600 240",s,"Oilflow on the diffuser")};
+  stepper("d4FdY","d4FdS",[
+   {y:"Above",n:"01",t:"High pressure above: unchanged",x:"The red high-pressure zone on top of the splitter stays much the same.",art:()=>mk("0 0 600 260",noseField({L:150,mode:"b"}),"High pressure above the splitter")},
+   {y:"Below",n:"02",t:"Lower pressure under the splitter",x:"A bigger, darker blue zone of low pressure under the splitter, reaching under the front of the diffuser. More downforce.",art:()=>cpPlot(true)},
+   {y:"No bubble",n:"03",t:"The recirculation is gone",x:"The big recirculation behind the airdam has nowhere to form. It used to block the air from expanding; now the diffuser lets it expand.",art:()=>mk("0 110 280 140",flowSide({lbl:false,dam:100,spl:150,diff:true})+stock({dam:100,spl:150,diff:true})+ground(),"Diffuser, no recirculation")},
+   {y:"Mass flow",n:"04",t:"More mass flow, faster air",x:"Letting the air expand draws more of it under the splitter: more streamlines converge there. Speed under the splitter rose about 10%, and pressure fell in true Bernoulli fashion. A sharp splitter edge also caused small losses that lowered static pressure a little more.",k:"Expansion behind → more flow → V ↑ → p ↓",art:()=>mk("0 110 280 140",flowSide({lbl:false,dam:100,spl:150,diff:true})+stock({dam:100,spl:150,diff:true})+ground(),"More flow under the splitter")},
+   {y:"Separation",n:"05",t:"The diffuser's rear separates",x:"Pressure now goes from lower than before (under the splitter) to higher than before (rear of the diffuser). That adverse gradient is too steep, so the flow separates, as the oilflow's centre third shows. Optimising the diffuser angle or splitter height there could help.",art:oil},
+   {y:"Drag",n:"06",t:"Where the drag went",x:"A ΔCp_X plot shows the drag zone behind the airdam simply moved behind the diffuser, about the same size. The diffuser itself makes no significant drag. The small rise came from the extra mass flow hitting the underfloor lumps and the backs of the front wheel wells.",art:()=>{let s=stock({dam:100,spl:150,diff:true,num:false})+ground();s+=`<rect x="112" y="190" width="40" height="10" fill="${K.l}" fill-opacity=".6"/>`+txt(160,236,"drag zone moved behind the diffuser","l")+`<circle cx="138" cy="190" r="26" fill="none" stroke="${K.p}" stroke-dasharray="4 4"/>`+txt(170,160,"wheel well: more drag","p");return mk("0 0 600 245",s,"Drag sources")}}])})();
+
+/* ===== 15 open wheelers ===== */
+function f1(o){o=o||{};let s="";
+  s+=`<path d="M150 198 L446 198 L446 202 L150 202 Z" fill="${o.hiFloor?K.p:"#7d8aa0"}"/>`;
+  s+=`<path d="M24 160 Q40 146 90 140 L170 130 L230 118 L250 100 L300 98 L320 112 L380 104 L420 92 L470 110 L520 140 L548 152 L548 182 L446 198 L170 198 L170 168 L90 166 Q40 168 24 166 Z" fill="url(#d4g)" stroke="#7f8ea8" stroke-width="1.4"/>`;
+  s+=`<path d="M250 100 Q262 84 300 90" fill="none" stroke="#aeb8c9" stroke-width="3"/>`;
+  s+=`<path d="M446 198 L548 182" stroke="${K.g}" stroke-width="3"/>`;
+  s+=`<rect x="6" y="196" width="94" height="5" rx="2" fill="${K.s}"/><rect x="14" y="186" width="70" height="4" rx="2" fill="${K.s}"/><path d="M60 166 L60 186" stroke="#aeb8c9" stroke-width="2"/>`;
+  s+=`<path d="M500 72 L572 64 L572 74 L500 82Z" fill="${K.p}"/><path d="M510 88 L566 82" stroke="${K.p}" stroke-width="4"/><path d="M536 86 L530 150" stroke="#aeb8c9" stroke-width="3"/><rect x="566" y="60" width="6" height="40" fill="#4b5870"/>`;
+  [[120,186,28],[470,184,30]].forEach(([x,y,r])=>s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#0a0c10" stroke="#3a4558" stroke-width="2"/><circle cx="${x}" cy="${y}" r="12" fill="#1b2230" stroke="#4b5870"/>`);
+  return s}
+(function(){const CAP={side:"A modern single-seater. The floor (amber) is flat from the front wheels' rearmost tangent to the front of the rear wheels. It juts out ahead of and below the raised nose, like a splitter under an airdam: high pressure on top, low underneath.",
+   top:"From above: flat floor extensions reach out to the maximum body width just ahead of the rear tyres. They tap the stagnation zone in front of the tyres for more downforce.",
+   old:"Late-1970s single-seaters (March, Chevron, F2, F3) with a full-width nose and splitter, balancing a rear wing."};
+  function draw(v){let s="";
+    if(v==="side"){s+=f1({hiFloor:true})+ground();s+=`<rect x="150" y="168" width="20" height="30" fill="${K.l}" fill-opacity=".45"/>`+vec(160,150,160,192,"l",3)+vec(160,206,160,230,"s",3);
+      s+=`<line x1="148" y1="60" x2="148" y2="214" stroke="${K.f}" stroke-dasharray="3 4"/><line x1="440" y1="60" x2="440" y2="214" stroke="${K.f}" stroke-dasharray="3 4"/>`+vec(152,56,436,56,"f",1.5)+vec(436,56,152,56,"f",1.5)+txt(294,48,"flat underside required","","middle");
+      s+=txt(30,130,"raised nose","")+txt(176,180,"high p on top","l")+txt(176,234,"low p under","s")}
+    if(v==="top"){s+=`<path d="M40 120 L160 108 L200 80 L420 80 L440 70 L500 70 L500 170 L440 170 L420 160 L200 160 L160 132 Z" fill="#2d3c54" stroke="#7f8ea8"/>`;
+      s+=`<path d="M200 60 L420 60 L420 180 L200 180 Z" fill="#7d8aa0" fill-opacity=".45" stroke="${K.edge}"/>`;
+      [[120,52],[120,188],[470,50],[470,190]].forEach(([x,y])=>s+=`<rect x="${x-30}" y="${y-16}" width="60" height="32" rx="4" fill="#0a0c10" stroke="#3a4558"/>`);
+      [40,200].forEach(y=>s+=`<rect x="380" y="${y-10}" width="58" height="20" fill="${K.p}" stroke="${K.f}"/>`+`<ellipse cx="436" cy="${y}" rx="12" ry="16" fill="${K.l}" fill-opacity=".5"/>`);
+      s+=`<rect x="6" y="104" width="30" height="32" fill="${K.s}"/>`+txt(388,26,"floor extensions","p")+txt(380,232,"stagnation ahead of rear tyres","l")+vec(560,120,520,120,"s",2)+txt(530,140,"air","s")}
+    if(v==="old"){s+=`<path d="M24 172 Q30 150 90 140 L170 132 L230 118 L250 100 L300 98 L320 112 L380 104 L420 92 L470 110 L520 140 L548 152 L548 182 L446 198 L170 198 L160 186 L24 186 Z" fill="url(#d4g)" stroke="#7f8ea8" stroke-width="1.4"/>`;
+      s+=`<rect x="10" y="190" width="150" height="4" fill="${K.p}"/>`+`<path d="M500 72 L572 64 L572 74 L500 82Z" fill="${K.p}"/><path d="M536 82 L530 150" stroke="#aeb8c9" stroke-width="3"/>`;
+      [[120,186,28],[470,184,30]].forEach(([x,y,r])=>s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#0a0c10" stroke="#3a4558" stroke-width="2" ${x<200?'stroke-dasharray="4 3"':""}/>`);
+      s+=txt(10,232,"full-width nose with splitter","p")+txt(480,56,"rear wing","p")}
+    $("d4OwArt").innerHTML=mk("0 0 600 245",`<defs><linearGradient id="d4g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34465f"/><stop offset="1" stop-color="#1c2635"/></linearGradient></defs>`+s,CAP[v]);$("d4OwCap").textContent=CAP[v]}
+  seg("d4OwSeg",b=>draw(b.dataset.v));draw("side")})();
+
+/* ===== 16 rear spoilers ===== */
+const zt=(x,y,t,cls,an,fs)=>txt(x,y,t,cls,an).replace("<text ",`<text style="font-size:${fs||5.5}px;paint-order:stroke;stroke:#0b0e13;stroke-width:${(fs||5.5)/3}px" `);
+function tail(o){o=Object.assign({H:0,a:30,gap:false,stream:true,wake:true},o);let s="";const X=x=>(x-380)*2.4,Y=y=>(y-60)*2.4;
+  let inner=stock({spo:o.H?{H:o.H,a:o.a}:null,gap:o.gap,num:false,clutter:false});
+  const L=o.H*.3,a=o.a*PI/180,tip=o.H?(o.gap?[540+L*Math.cos(a),98-L*Math.sin(a)*.6]:[540+L*Math.cos(a),120-L*Math.sin(a)]):[540,120];
+  if(o.stream){for(let k=0;k<6;k++){const off=3+k*7,P=[];for(let x=380;x<=620;x+=6){let y;
+      if(x<=540)y=topY(x)-off;else{const dx=x-540;y=o.H?tip[1]-off*.7-dx*(.05+Math.sin(a)*.25)*Math.exp(-dx/120)+dx*.04:120-off+dx*(.22-k*.03)}
+      if(o.H&&x>525&&x<=540)y=Math.min(y,lerp(topY(x)-off,tip[1]-off*.7,sm((x-525)/15)));P.push([x,y])}
+      s+=`<path class="flow" d="${smooth(P)}" fill="none" stroke="${jet(o.H?.45+k*.02:.75-k*.04)}" stroke-width="1.4"/>`}}
+  if(o.wake){const sz=o.H?.6+o.H/100*o.a/60:.5;for(let k=0;k<4;k++)s+=`<g class="spin" style="animation-duration:${2+k*.5}s"><circle cx="${560+k*12}" cy="${150+(k%2)*18}" r="${(5+k*2)*sz*1.4}" fill="none" stroke="${K.p}" stroke-opacity=".6" stroke-dasharray="5 4"/></g>`}
+  return {inner:inner+s+ground(),vb:"380 60 240 175"}}
+(function(){
+  function def(g){const t=tail({H:70,a:30,gap:!!g});$("d4DefArt").innerHTML=mk(t.vb,t.inner+(g?zt(386,70,"wing: air passes through the gap","p"):zt(386,70,"spoiler: no gap to the bodywork","p")),g?"Wing with a gap":"Spoiler with no gap")}
+  seg("d4DefSeg",b=>def(+b.dataset.g));def(0);
+  const ih=$("d4SpoH"),ia=$("d4SpoA");
+  function model(H,A){const l=H/100,s=(A-20)/40;const df=l*1470+1011*s*l*(1-.35*l*s)/.65,d=l*l*(123+460*s**1.3)-260*(1-s)*l*(1-l);return {df:H?df:0,d:H?d:0}}
+  function upd(){const H=+ih.value,A=+ia.value,m=model(H,A);$("d4SpoHO").textContent=H+" mm";$("d4SpoAO").textContent=A+"°";
+    $("d4SpoDf").textContent=fmt(R(m.df));$("d4SpoD").textContent=(m.d>0?"+":"")+fmt(R(m.d));$("d4SpoE").textContent=!H?"–":m.d<=0?"∞ (drag fell)":(m.df/m.d).toFixed(1);$("d4SpoD").style.color=m.d<0?K.g:"";
+    const t=tail({H,a:A});$("d4SpoArt").innerHTML=mk(t.vb,t.inner+zt(386,70,H?`H = ${H} mm, θ = ${A}°`:"no spoiler",""),"Spoiler on the tail");
+    $("d4SpoCap").textContent=H?"The spoiler lifts the air off the deck; the separation point moves to its tip and the wake grows with length and angle.":"No spoiler: air follows the deck and turns down behind the car.";
+    $("d4SpoEx").innerHTML=`q = ½ × 1.225 × 50² = 1,531 Pa · ΔC<sub>L</sub>·A = ΔF ÷ q: 1,470 ÷ 1,531 = <b>0.96 m²</b> (20°) up to 2,481 ÷ 1,531 = <b>1.62 m²</b> (60°). Divide by A = 2.5 m²: ΔC<sub>L</sub> ≈ −0.38 to −0.65.`}
+  ih.oninput=ia.oninput=upd;upd();
+  let mode="d",cs=1;
+  function pr(){let s="";
+    if(mode==="d"){const X=x=>40+x*540,Y=v=>120-v*90;s+=`<line x1="40" y1="${Y(0)}" x2="580" y2="${Y(0)}" stroke="${K.edge}"/>`;[.5,0,-.5].forEach(v=>s+=txt(34,Y(v)+4,v,"","end"));
+      s+=`<rect x="${X(0)}" y="214" width="${X(.75)-X(0)}" height="8" fill="#2d3c54"/><rect x="${X(.75)}" y="214" width="${X(1)-X(.75)}" height="8" fill="#121721" stroke="${K.line}"/>`+txt(X(.3),236,"over the car: front → rear deck","","middle")+txt(X(.88),236,"behind","","middle");
+      const top=x=>cs?(x<.75?.55*Math.exp(-(.75-x)/.18):-.35*Math.exp(-(x-.75)/.2)):0,bot=x=>cs?(x<.75?-.25*sm((x-.3)/.4):-.35*Math.exp(-(x-.75)/.2)):0;
+      const P=f=>{const r=[];for(let x=0;x<=1.0001;x+=.01)r.push([X(x),Y(f(x))]);return r};
+      s+=line(P(top),`stroke="${K.l}" stroke-width="2.5"`)+line(P(bot),`stroke="${K.s}" stroke-width="2.5"`)+txt(X(.5),Y(top(.6))-10,"rear deck: pressure up","l")+txt(X(.45),Y(bot(.6))+20,"underside: pressure down","s")+(cs?txt(X(1),Y(-.4)+22,"wake: pressure down","","end"):txt(300,90,"baseline: no change","","middle"));
+      s+=txt(40,24,"ΔCp from fitting the long, steep spoiler","");$("d4SpPCap").textContent="Sketch of Figure 4-23: red, top surface; blue, underside. Deck pressure rises (downforce); behind the car it falls (drag); underneath it falls (downforce).";
+      $("d4SpPArt").innerHTML=mk("0 0 600 245",s,"Centreline pressure change with a spoiler");return}
+    const t=tail({H:cs?100:0,a:60,stream:mode!=="v",wake:false});s=t.inner;
+    if(mode==="t"){const big=cs?1:.55;for(let x=546;x<620;x+=4)for(let y=96;y<214;y+=4){const cy=cs?150:170,w=Math.exp(-(((y-cy)/(46*big))**2))*Math.exp(-(x-546)/(160*big));s+=`<rect x="${x}" y="${y}" width="4.3" height="4.3" fill="${jet(1-w)}" fill-opacity="${(.25+.75*w).toFixed(2)}"/>`}
+      $("d4SpPCap").textContent=cs?"Long, steep spoiler: the low total pressure region (blue) behind the car is much bigger. Those losses lower the static pressure there.":"No spoiler: a smaller wake of lost total pressure behind the car."}
+    else{const r=rng(3);for(let x=550;x<=612;x+=10)for(let y=100;y<=208;y+=10){let ang,len,c;
+        if(cs){ang=-.5-(y<150?.3:0)*(1-(x-550)/80);len=8;c=y>190?.85:.55}else{if(y<130){ang=.4;len=9;c=.8}else{ang=(r()-.5)*6;len=3+r()*3;c=.2}}
+        s+=vec(x,y,x+len*Math.cos(ang),y+len*Math.sin(ang),"s",1.4).replace(`stroke="${K.s}"`,`stroke="${jet(c)}"`)}
+      $("d4SpPCap").textContent=cs?"Long, steep spoiler (Figure 4-27): the flow is pulled strongly upwards, there's no recirculation under the car, and the flow out from underneath is smoother and faster.":"No spoiler (Figure 4-26): air leaves the deck fast and downwards, but right behind the car it is slow and completely disordered."}
+    $("d4SpPArt").innerHTML=mk(t.vb,s,"Wake behind the car")}
+  seg("d4SpPSeg",b=>{mode=b.dataset.m;pr()});seg("d4SpPCase",b=>{cs=+b.dataset.c;pr()});pr();
+  function sh(c){let s=stock({spo:c?{H:35,a:20}:null,num:false,clutter:false});
+    for(let k=0;k<4;k++){const off=2+k*6,P=[];for(let x=460;x<=600;x+=4){let y;if(x<=540)y=topY(x)-off;else{const dx=x-540;y=c?120-off-8*sm(dx/14)+dx*.06:Math.min(120-off+dx*.9*(1-k*.18),140+k*4+dx*.05)}P.push([x,y])}
+      s+=`<path class="flow" d="${smooth(P)}" fill="none" stroke="${jet(c?.5:.9-k*.08)}" stroke-width="1.5"/>`}
+    s+=c?`<circle cx="551" cy="111" r="4" fill="${K.l}"/>`+zt(454,77,"separates at the tip (red dot)","l","",6.5):`<circle cx="546" cy="140" r="4" fill="${K.l}"/>`+zt(454,77,"accelerates round the lip,","l","",6.5)+zt(454,85,"separates lower down (red dot)","l","",6.5);
+    $("d4ShSide").innerHTML=mk("450 70 160 120",s+ground(),"Flow at the rear deck lip");$("d4ShSideCap").textContent=c?"Short, shallow spoiler: the air separates sooner, at the spoiler's edge.":"No spoiler: air speeds round the radius of the deck lip (low pressure: lift and drag) before separating.";
+    let r=`<path d="M80 60 Q300 40 520 60 L540 210 L60 210 Z" fill="#1c2635" stroke="#7f8ea8"/>`;
+    for(let y=60;y<210;y+=6)for(let x=70;x<530;x+=6){let v=c?.15-.05*Math.exp(-(y-60)/40):-.6*Math.exp(-(y-62)/22)+.0;if(c)[[130,90],[470,90]].forEach(([cx,cy])=>{v-=.5*Math.exp(-((x-cx)**2+(y-cy)**2)/700)});const xl=80-20*(y-60)/150,xr=520+20*(y-60)/150;if(x<xl||x>xr)continue;r+=`<rect x="${x}" y="${y}" width="6.3" height="6.3" fill="${jet((v+.8)/1.2)}"/>`}
+    if(c)[[130,90],[470,90]].forEach(([cx,cy])=>r+=`<g class="spin"><circle cx="${cx}" cy="${cy}" r="16" fill="none" stroke="${K.f}" stroke-dasharray="6 4"/></g>`);
+    else for(let x=100;x<510;x+=22)r+=`<path d="M${x} 66 q6 10 0 20" fill="none" stroke="${K.f}" stroke-opacity=".7"/>`;
+    if(c)r+=`<rect x="80" y="44" width="440" height="12" fill="${K.p}"/>`;
+    r+=`<circle cx="150" cy="210" r="26" fill="#0a0c10"/><circle cx="450" cy="210" r="26" fill="#0a0c10"/>`+txt(300,236,"rear panel seen from behind (sketch)","","middle");
+    $("d4ShRear").innerHTML=mk("0 0 600 245",r,"Pressure on the rear panel");$("d4ShRearCap").textContent=c?"Rear panel with the short spoiler (Figure 4-28/29): higher pressure overall, so less drag, apart from two small low-pressure circles where the side vortices sit.":"Rear panel without a spoiler: a band of low pressure (blue) just under the deck lip sucks the car backwards. White marks: separation patterns."}
+  seg("d4ShSeg",b=>sh(+b.dataset.c));sh(0)})();
+
+/* ===== 17 picture quiz ===== */
+(function(){const OPTS=["Airdam","Splitter","Front diffuser","Rear spoiler","Rear wing","Rear diffuser","Front wing","Raised nose","Flat floor (under-chassis splitter)"];
+  const CARS=[{n:"GT car",pts:[[58,203,"Airdam","Blocks air from going under the front and cuts the ground gap."],[22,210,"Splitter","A horizontal plate off the airdam's lower lip, tapping the high pressure ahead of the nose."],[96,186,"Front diffuser","The splitter's rearward extension angled upwards so the air can expand."],[556,108,"Rear spoiler","Continuous with the bodywork: no gap."],[508,62,"Rear wing","There's a gap between it and the body, so it's a wing, not a spoiler."],[524,206,"Rear diffuser","The upswept rear of the underbody."]],
+     art:()=>{let s=stock({dam:100,spl:150,diff:true,spo:{H:50,a:30},num:false})+`<path d="M500 188 L546 176" stroke="${K.g}" stroke-width="3"/><path d="M480 116 L480 74 M520 118 L520 74" stroke="#aeb8c9" stroke-width="2"/><path d="M466 72 L540 66 L540 74 L466 80Z" fill="${K.p}"/>`+ground();return s}},
+   {n:"Single-seater",pts:[[40,186,"Front wing","Wing elements at the front, with gaps all round."],[70,150,"Raised nose","The nose underside sits well above the floor."],[160,214,"Flat floor (under-chassis splitter)","The flat floor juts ahead of the raised nose like a splitter under an airdam."],[540,58,"Rear wing","Wing elements up at the back."],[520,196,"Rear diffuser","The floor sweeps up behind the rear axle."]],art:()=>f1()+ground()}];
+  let c=0,sel=-1,state=[CARS[0].pts.map(()=>null),CARS[1].pts.map(()=>null)];
+  function draw(){const C=CARS[c];let s=`<defs><linearGradient id="d4g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34465f"/><stop offset="1" stop-color="#1c2635"/></linearGradient></defs>`+C.art();
+    C.pts.forEach((p,i)=>{const st=state[c][i];s+=`<g class="hot${i===sel?" on":""}" tabindex="0" role="button" data-i="${i}" aria-label="Marker ${i+1}"><circle class="ring" cx="${p[0]}" cy="${p[1]}" r="12" style="${st===true?`stroke:${K.g}`:st===false?`stroke:${K.l}`:""}"/><text x="${p[0]}" y="${p[1]+5}" text-anchor="middle">${i+1}</text></g>`});
+    $("d4PqArt").innerHTML=mk("0 0 600 240",s,C.n+" picture quiz");hot("d4PqArt",i=>{sel=i;draw()});
+    $("d4PqCap").textContent=sel<0?"Pick a marker.":"Marker "+(sel+1)+": what is it?";
+    $("d4PqOpts").innerHTML=OPTS.map(o=>`<button data-o="${o}" ${sel<0||state[c][sel]!==null?"disabled":""}>${o}</button>`).join("");
+    let got=0,tot=0;state.forEach(a=>a.forEach(v=>{if(v!==null)tot++;if(v)got++}));$("d4PqScore").textContent=`Picture score: ${got} of ${tot} answered`+(tot===11?(got===11?" · Full marks.":""):"")}
+  $("d4PqOpts").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b||sel<0||state[c][sel]!==null)return;const p=CARS[c].pts[sel],ok=b.dataset.o===p[2];state[c][sel]=ok;
+    $("d4PqWhy").textContent=(ok?"Correct. ":"Not quite: it's the "+p[2].toLowerCase()+". ")+p[3];draw();$("d4PqWhy").textContent=(ok?"Correct. ":"Not quite: it's the "+p[2].toLowerCase()+". ")+p[3]});
+  seg("d4PqSeg",b=>{c=+b.dataset.c;sel=-1;$("d4PqWhy").textContent="";draw()});draw()})();
+
+/* ===== quiz ===== */
+const QZ4=[
+ {q:"Where did the first anti-lift devices appear in the 1960s?",o:["Open-wheel single-seaters","Closed-wheel production and GT cars","Drag racers"],a:1,w:"Closed-wheel cars made more lift and went unstable at speed; single-seaters suffered less."},
+ {q:"On the rough-bottomed NASCAR model, a deeper airdam made…",o:["More downforce and more drag","More downforce and less drag","Less downforce and less drag"],a:1,w:"Total downforce rose and drag fell, because less air hit the underside clutter."},
+ {q:"Pressure behind the airdam falls even though the air there is slow. Why?",o:["The air speeds up","Total pressure has been lost","Density increases"],a:1,w:"Static = total − dynamic. Dynamic is small, so the drop must come from losses, as the ΔCp_T plot shows."},
+ {q:"How much front downforce does the 100 mm airdam's ΔC_DfF of 0.240 give at 50 m/s with A = 2.5 m²?",o:["About 550 N","About 920 N","About 2,500 N"],a:1,w:"½ × 1.225 × 50² × 0.240 × 2.5 ≈ 919 N."},
+ {q:"A splitter makes downforce mainly because…",o:["It blocks air from the radiator","High pressure acts on its top and low pressure underneath","It increases the frontal area"],a:1,w:"It taps the high-pressure bubble ahead of the nose, with fast, low-pressure air below."},
+ {q:"Why is there little point making a splitter longer than the high-pressure bubble?",o:["The extra plate sits in ordinary-pressure air","It breaks the rules everywhere","It doubles the drag"],a:0,w:"Beyond the bubble the top surface sees no extra pressure, so it adds little downforce."},
+ {q:"Fully panelling the engine bay increased splitter downforce, but the body made more lift. What fixed most of that?",o:["A deeper airdam","A slotted opening in the bonnet","A rear spoiler"],a:1,w:"The slot let the trapped radiator air out, cutting the bay pressure and the extra body lift."},
+ {q:"On the Porsche 997, the 75 mm splitter moved the share of downforce on the front from 21% to about…",o:["30%","40%","60%"],a:1,w:"About 40.5%, matching the car's roughly 40% front weight split."},
+ {q:"A wind tunnel like MIRA measures downforce using…",o:["Pressure taps on the roof","Load cells under pads at the tyre contact patches","The fan's power"],a:1,w:"Loads are read under each tyre; coefficients follow from C = F ÷ (½ρV²A)."},
+ {q:"By McBeath's definition, a rear device with a gap between it and the bodywork is…",o:["A spoiler","A wing","A diffuser"],a:1,w:"A spoiler is continuous with the body surface; with a gap it's a wing, however crude."}];
+const quiz=$("quiz4");let got=0,done=0;
+QZ4.forEach((z,qi)=>{const d=document.createElement("div");d.className="q";
+  d.innerHTML=`<p>${qi+1}. ${z.q}</p><div class="opts">${z.o.map((o,i)=>`<button data-i="${i}">${o}</button>`).join("")}</div><div class="why" hidden></div>`;
+  d.querySelector(".opts").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b||d.dataset.done)return;d.dataset.done=1;done++;
+    const i=+b.dataset.i;d.querySelectorAll(".opts button").forEach((x,j)=>{if(j===z.a)x.classList.add("right");else if(j===i)x.classList.add("wrong");x.disabled=true});
+    if(i===z.a)got++;const w=d.querySelector(".why");w.hidden=false;w.textContent=(i===z.a?"Correct. ":"Not quite. ")+z.w;
+    $("score4").textContent=`Score: ${got} of ${done} answered`+(done===QZ4.length?(got===QZ4.length?" · Full marks.":" · Scroll back up to the parts you missed."):"")});
+  quiz.appendChild(d)});
+}
+if(location.hash==="#ch4")initCh4();
+window.addEventListener("hashchange",()=>{if(location.hash==="#ch4")initCh4()});
+
 /* ---------- Router ---------- */
 function route(){
   let h=(location.hash||"#home").slice(1);
-  const views={home:"v-home",ch1:"v-ch1",ch2:"v-ch2",ch3:"v-ch3",glossary:"v-glossary"};
+  const views={home:"v-home",ch1:"v-ch1",ch2:"v-ch2",ch3:"v-ch3",ch4:"v-ch4",glossary:"v-glossary"};
   let id=views[h];
   if(!id){const m=h.match(/^ch(\d+)$/);if(m&&CH[m[1]-1]){id="v-stub";const c=CH[m[1]-1];
     document.getElementById("stubEye").textContent="Chapter "+c[0]+" · not read yet";document.getElementById("stubTitle").textContent=c[1];document.getElementById("stubText").textContent=c[2];}
